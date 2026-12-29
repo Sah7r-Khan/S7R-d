@@ -159,3 +159,45 @@ body[data-view-page="videos"] .nav__links { top: 116px; }
 .feat { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: .9rem; margin: 1rem 0 1.5rem; }
 .feat__item { display: grid; gap: .3rem; padding: 1rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
 .feat__item span { font-size: 1.5rem; } .feat__item small { color: var(--muted); }
+/* slim colourful contact strip; colours follow the theme */
+body[data-view-page="videos"] { padding-top: 38px; }
+body[data-view-page="videos"] .nav { top: 38px; }
+body[data-view-page="videos"] .nav__links { top: 106px; }
+[data-page="videos"] > .tk { height: 38px; padding: 4px 0; background: linear-gradient(90deg, var(--accent), var(--purple), var(--accent-2), var(--accent)); background-size: 300% 100%; animation: tkbg 6s linear infinite; }
+.tk__track { animation-duration: 30s; }
+.tk__set { gap: .6rem; padding-right: .6rem; }
+[data-page="videos"] > .tk .tk__item { display: inline-flex; align-items: center; gap: .4rem; height: 30px; padding: 0 .7rem 0 .25rem; border-radius: 999px; font-size: .78rem; font-weight: 700; text-decoration: none; color: var(--text); background: var(--bg-deep); border: 2px solid var(--c); animation: tkglow 1.6s ease-in-out infinite; }
+.tk__badge { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #fff; }
+.tk__ic { width: 13px; height: 13px; }
+.tk--brand { --c: var(--accent); }
+.tk--mail { --c: color-mix(in srgb, var(--accent-2) 60%, #f59e0b); }
+.tk--wa { --c: color-mix(in srgb, var(--accent) 20%, #16a34a); }
+.tk--call { --c: color-mix(in srgb, var(--purple) 55%, #2563eb); }
+@keyframes tkbg { to { background-position: -300% 0; } }
+@keyframes tkglow { 50% { box-shadow: 0 0 10px 2px var(--c); filter: brightness(1.2); } }
+/* search bar */
+.yt-search { align-items: center; gap: .5rem; padding: 6px 6px 6px 16px; border-radius: 999px; border: 2px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(90deg, var(--accent), var(--purple), var(--accent-2), var(--accent)) border-box; background-size: 100% 100%, 300% 100%; animation: srch 5s linear infinite; }
+.yt-search:focus-within { box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 55%, transparent); }
+.yt-search input { border: 0; background: transparent; padding: .55rem .2rem; outline: none; }
+.yt-search__ic { display: grid; color: var(--accent); } .yt-search__ic svg { width: 20px; height: 20px; }
+.yt-search__go { cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; border: 0; border-radius: 999px; padding: .7rem 1.2rem; background: var(--grad); color: #fff; font: 700 .9rem/1 "Inter", sans-serif; }
+.yt-search__go svg { width: 14px; height: 14px; }
+@keyframes srch { to { background-position: 0 0, -300% 0; } }
+@media (max-width: 420px) { .yt-search__go span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .yt-search__go { padding: .75rem; } }
+/* a colour for every player button icon */
+#s7pPrev svg { color: color-mix(in srgb, var(--accent-2) 60%, #f59e0b); }
+#s7pWide svg { color: color-mix(in srgb, var(--purple) 50%, #06b6d4); }
+#s7pFull svg { color: color-mix(in srgb, var(--accent) 25%, #22c55e); }
+#s7pCopy svg { color: color-mix(in srgb, var(--purple) 55%, #3b82f6); }
+#s7pOff svg { color: color-mix(in srgb, var(--accent) 45%, #ef4444); }
+#s7pClose svg { color: #f43f5e; }
+/* equalizers at both sides while a video plays */
+.sideeq { position: absolute; top: 18vh; bottom: 14vh; width: min(7vw, 90px); display: flex; flex-direction: column; gap: 4px; opacity: 0; transition: opacity .8s; }
+.sideeq--l { left: 0; } .sideeq--r { right: 0; align-items: flex-end; }
+.sideeq i { flex: 1; width: 100%; background: var(--grad); transform-origin: left; transform: scaleX(.1); }
+.sideeq--r i { transform-origin: right; }
+.s7-live .sideeq { opacity: .75; }
+.s7-live .sideeq i { animation: sideq var(--t) ease-in-out var(--d) infinite alternate; }
+@keyframes sideq { from { transform: scaleX(.15); } to { transform: scaleX(1); } }
+.no-anim .yt-search, .no-anim .tk, .no-anim > .tk { animation: none !important; }
+[data-page="videos"].no-anim > .tk { animation: none; }
