@@ -479,3 +479,18 @@ body.wide-nav .nav { border-bottom: 1px solid color-mix(in srgb, var(--accent) 3
   body:has([data-page="videos"]:not([hidden]) .s7p:not(.is-idle)) .nav { display: none; }
 }
 @media (max-width: 640px) { .s7fx .sideeq, .s7fx .bigeq { display: none; } }
+/* normal view: never taller than the screen */
+.s7p:not(.is-wide) .yt-frame { max-height: max(200px, calc(100vh - 230px)); max-height: max(200px, calc(100dvh - 230px)); }
+/* theatre mode: the player fills the screen under the top strip */
+body .s7p.s7p.is-wide { position: fixed; inset: 28px 0 0 0; z-index: 115; width: auto; max-width: none; margin: 0; border: 0; border-radius: 0; display: flex; flex-direction: column; background: #000; animation: none; }
+body .s7p.is-wide .yt-frame { order: 0; flex: 1 1 0; min-height: 0; width: 100%; max-width: none; max-height: none; aspect-ratio: auto; margin: 0; border: 0; border-radius: 0; }
+body .s7p.is-wide .s7p__bar, body .s7p.is-wide .s7p__ctl { flex: none; background: #0d0614; color: #fff; }
+body .s7p.is-wide .s7p__bar { order: -1; }
+body .s7p.is-wide .s7p__ctl { justify-content: center; }
+body .s7p.is-wide .s7eq { display: none; }
+body .s7p.is-wide #s7pWide { background: var(--grad); color: #fff; } body .s7p.is-wide #s7pWide svg { color: #fff; }
+body.s7-theatre { overflow: hidden; }
+body.s7-theatre .nav, body.s7-theatre .tabbar { display: none; }
+/* keep the video box as wide as the player even when its height is capped */
+.s7p:not(.is-wide) .yt-frame { width: calc(100% - 1rem); }
+@media (max-width: 640px) { .s7p:not(.is-wide) .yt-frame { width: 100%; } }

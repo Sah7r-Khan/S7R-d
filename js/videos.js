@@ -36,10 +36,17 @@
   }
   var found = [], queue = [], at = -1;
   function step(n) { if (!queue.length) return; at = (at + n + queue.length) % queue.length; watch(queue[at]); }
-  function stop() { S.playerIdle(); $("s7p").classList.remove("is-playing"); document.body.classList.remove("s7-live"); }
+  function stop() { theatre(false); S.playerIdle(); $("s7p").classList.remove("is-playing"); document.body.classList.remove("s7-live"); }
   $("s7pPrev").onclick = function () { step(-1); };
   $("s7pNext").onclick = function () { step(1); };
-  $("s7pWide").onclick = function () { $("s7p").classList.toggle("is-wide"); };
+  function theatre(on) {
+    $("s7p").classList.toggle("is-wide", on);
+    document.body.classList.toggle("s7-theatre", on);
+    $("s7pWide").setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  $("s7pWide").onclick = function () { theatre(!$("s7p").classList.contains("is-wide")); };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("s7p").classList.contains("is-wide")) theatre(false); });
+  window.addEventListener("hashchange", function () { if (location.hash !== "#videos") theatre(false); });
   $("s7pFull").onclick = function () { var x = frame.requestFullscreen || frame.webkitRequestFullscreen; if (x) x.call(frame); else S.toast("Use the full screen button inside the video"); };
   $("s7pClose").onclick = stop;
   var now = null, box = $("s7p");
