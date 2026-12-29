@@ -427,3 +427,10 @@ body > .tk { position: fixed; top: 0; left: 0; right: 0; z-index: 120; height: 2
   .nav .nav__burger { width: 34px; flex: none; }
 }
 @media (max-width: 340px) { .nav .brand__logo { width: 108px; } .nav .nav__inner { padding-inline: .4rem; gap: .15rem; } .nav .nav__actions { gap: .1rem; } .nav .nav__actions > * { font-size: .62rem; padding-inline: .3rem; } }
+/* menu icons take the theme colours */
+.wide-nav .nav__links .ni { color: var(--accent); }
+.wide-nav .nav__links a:nth-child(even) .ni { color: var(--purple); }
+.wide-nav .nav__links a.is-active { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 24%, transparent), color-mix(in srgb, var(--purple) 24%, transparent)); color: var(--text); }
+.wide-nav .nav__gh .ni { color: currentColor; }
+.wide-nav .nav { border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+body.wide-nav .nav { border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }

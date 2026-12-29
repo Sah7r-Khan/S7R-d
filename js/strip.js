@@ -27,3 +27,46 @@
   }
   tick(); setInterval(tick, 1000);
 })();
+
+/* The same icon menu on every page */
+(function () {
+  "use strict";
+  var links = document.getElementById("navLinks");
+  if (!links) return;
+  var menu = [
+    ["Home", "index.html", "M3 11l9-8 9 8M5 10v10h14V10"],
+    ["Résumé", "about.html", "M6 3h9l4 4v14H6zM9 12h6M9 16h6"],
+    ["Lab", "lab.html", "M9 3h6M10 3v6l-5 10a1 1 0 001 2h12a1 1 0 001-2L14 9V3M8 15h8"],
+    ["Services", "app.html#services", "M4 8h16v11H4zM9 8V5h6v3M4 13h16"],
+    ["Tools", "app.html#tools", "M14 6a4 4 0 015-1l-3 3 2 2 3-3a4 4 0 01-5 5l-8 8-3-3 8-8a4 4 0 011-3z"],
+    ["Studio", "app.html#studio", "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"],
+    ["Terminal", "app.html#terminal", "M4 6l6 6-6 6M12 19h8"],
+    ["Videos", "app.html#videos", "M3 5h18v14H3zM10 9l5 3-5 3z"],
+    ["Media", "app.html#media", "M9 18V5l11-2v13M9 18a3 3 0 11-3-3 3 3 0 013 3zM20 16a3 3 0 11-3-3 3 3 0 013 3z"],
+    ["Guides", "app.html#guides", "M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14"],
+    ["Contact", "index.html#contact", "M3 6h18v12H3zM3 7l9 7 9-7"]
+  ];
+  var file = location.pathname.split("/").pop() || "index.html";
+  /* the added pages (app.html) already have this menu in their markup */
+  if (file === "app.html") return;
+  links.textContent = "";
+  menu.forEach(function (m) {
+    var a = document.createElement("a");
+    a.href = m[1];
+    a.innerHTML = '<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="' + m[2] + '"/></svg>';
+    a.appendChild(document.createTextNode(m[0]));
+    if (m[1] === file) a.className = "is-active";
+    a.addEventListener("click", function () {
+      links.classList.remove("is-open");
+      var burger = document.getElementById("navBurger");
+      if (burger) burger.setAttribute("aria-expanded", "false");
+    });
+    links.appendChild(a);
+  });
+  var gh = document.querySelector(".nav__actions a.btn--sm");
+  if (gh) {
+    gh.classList.add("nav__gh");
+    gh.insertAdjacentHTML("afterbegin", '<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.300-4-2-6-2.500M15 21v-3.500c0-1 .100-1.400-.500-2 2.800-.300 5.500-1.400 5.500-6a4.600 4.600 0 00-1.300-3.200 4.200 4.200 0 00-.100-3.200s-1.100-.300-3.600 1.300a12 12 0 00-6 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 00-.100 3.200A4.600 4.600 0 004 9.500c0 4.600 2.700 5.700 5.500 6-.600.600-.600 1.200-.500 2V21"/></svg>');
+  }
+  document.body.classList.add("wide-nav");
+})();
