@@ -22,7 +22,7 @@
   }
   function play(item) {
     now = item;
-    var src = "https://www.youtube-nocookie.com/embed/" + (item.v ? item.v + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1" : "videoseries?list=" + item.list);
+    var src = "https://www.youtube.com/embed/" + (item.v ? item.v + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1" : "videoseries?list=" + item.list);
     var f = el("iframe"); f.src = src; f.title = item.title || "YouTube video"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
     f.addEventListener("load", function () { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1 }), "*"); });
     animate(true);
