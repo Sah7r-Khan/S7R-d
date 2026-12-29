@@ -348,3 +348,12 @@ img.s7ad__icon { width: clamp(48px, 13vw, 110px); height: auto; border-radius: 5
 .clk__time { margin-left: .5rem; }
 .clk__wx > span:only-child { grid-column: span 4; }
 @media (max-width: 1100px) { .clk { grid-template-columns: repeat(4, minmax(0, 1fr)); } .clk__time { margin-left: 0; } }
+/* one small pulse line under the name */
+.vhead .phead__eq svg { width: 100%; height: 8px; overflow: visible; }
+.vhead .phead__eq path { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 35 65; animation: pulseline 2.2s linear infinite; }
+@keyframes pulseline { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.no-anim .vhead .phead__eq path { animation: none; stroke-dasharray: none; }
+/* animation switch lives on the player */
+.s7p__bar #animBtn { margin-left: auto; }
+.s7p__bar #s7pTheme { margin-left: 0; }
+@media (max-width: 640px) { .s7p__bar #animBtn { font-size: .6rem; padding: .35rem .5rem; } .s7p__bar .s7p__logo { width: 84px; } .s7p__bar { gap: .4rem; } }
