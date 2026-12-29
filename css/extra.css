@@ -357,3 +357,22 @@ img.s7ad__icon { width: clamp(48px, 13vw, 110px); height: auto; border-radius: 5
 .s7p__bar #animBtn { margin-left: auto; }
 .s7p__bar #s7pTheme { margin-left: 0; }
 @media (max-width: 640px) { .s7p__bar #animBtn { font-size: .6rem; padding: .35rem .5rem; } .s7p__bar .s7p__logo { width: 84px; } .s7p__bar { gap: .4rem; } }
+/* top strip: stands still, slim */
+body[data-view-page="videos"] { padding-top: 28px; }
+body[data-view-page="videos"] .nav { top: 28px; }
+body[data-view-page="videos"] .nav__links { top: 96px; }
+[data-page="videos"] > .tk { height: 28px; padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,.25); box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 30%, transparent); }
+.tk__track { width: 100%; animation: none; transform: none; justify-content: center; }
+.tk__set { gap: .45rem; padding: 0 .4rem; justify-content: center; min-width: 0; }
+.tk__set + .tk__set { display: none; }
+[data-page="videos"] > .tk .tk__item { height: 22px; font-size: .68rem; padding: 0 .6rem 0 .15rem; gap: .3rem; animation: none; transform: none; }
+[data-page="videos"] > .tk .tk__item:hover { transform: none; filter: brightness(1.25); }
+.tk__badge { width: 18px; height: 18px; } .tk__ic { width: 11px; height: 11px; }
+.yt-search__ic .tk__ic, .yt-search__go .tk__ic { width: 16px; height: 16px; }
+@media (max-width: 640px) {
+  .tk__set { gap: .25rem; padding: 0 .2rem; }
+  [data-page="videos"] > .tk .tk__item { font-size: .6rem; padding: 0 .4rem 0 .1rem; }
+  [data-page="videos"] > .tk .tk--brand { display: none; }
+  [data-page="videos"] > .tk .tk--mail { font-size: 0; gap: 0; padding: 0 .1rem; }
+}
+.tk__set > :nth-child(n+5) { display: none !important; }
