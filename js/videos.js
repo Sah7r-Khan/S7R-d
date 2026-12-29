@@ -32,7 +32,7 @@
     play(item);
     saved = saved.filter(function (s) { return !(s.v === item.v && s.list === item.list); });
     saved.unshift(item); saved = saved.slice(0, 12); S.store("s7r-yt", saved); render();
-    $("s7p").scrollIntoView({ block: "center", behavior: "smooth" });
+    $("s7p").scrollIntoView({ block: window.innerWidth <= 640 ? "start" : "center", behavior: "smooth" });
   }
   var found = [], queue = [], at = -1;
   function step(n) { if (!queue.length) return; at = (at + n + queue.length) % queue.length; watch(queue[at]); }

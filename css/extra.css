@@ -456,3 +456,26 @@ body.wide-nav .nav { border-bottom: 1px solid color-mix(in srgb, var(--accent) 3
 /* phones and tablets: the project search is a normal one-line box */
 @media (max-width: 900px) { .projects__controls .search { flex: 0 0 auto; width: 100%; min-width: 0; max-width: none; padding: .45rem .9rem; } }
 .hero__name .hero__brand { display: block; margin-top: .25rem; font: inherit; white-space: nowrap; }
+/* phones: app-style layout */
+@media (max-width: 640px) {
+  [data-page="videos"] .vhead { margin: 0 0 .6rem; padding: .5rem; gap: .45rem; }
+  [data-page="videos"] .clk { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  [data-page="videos"] .clk::-webkit-scrollbar { display: none; }
+  [data-page="videos"] .clk__chip, [data-page="videos"] .clk__wx > span { flex: none; padding: 0 .6rem; border-radius: 999px; }
+  [data-page="videos"] .clk__time { order: -1; }
+  [data-page="videos"] .clk__btn { order: -1; flex: none; width: 28px; height: 28px; border-radius: 50%; }
+  .s7p, .s7p:not(.is-wide) { width: 100vw; max-width: 100vw; margin-inline: calc(50% - 50vw); border-radius: 0; border-width: 0 0 1px; scroll-margin-top: 28px; }
+  .s7p .yt-frame { margin: 0; border: 0; border-radius: 0; width: 100%; }
+  .yt-grid { grid-template-columns: 1fr; gap: .9rem; }
+  .ytcard__play { border-radius: 14px; }
+  /* watching: video pinned at the top, title and buttons under it, list scrolls below */
+  .s7p:not(.is-idle) { position: sticky; top: 28px; z-index: 60; display: flex; flex-direction: column; }
+  .s7p:not(.is-idle) .yt-frame { order: -1; }
+  .s7p:not(.is-idle) .s7eq, .s7p:not(.is-idle) .s7p__logo { display: none; }
+  .s7p:not(.is-idle) .s7p__bar { flex-wrap: nowrap; padding: .4rem .6rem; }
+  .s7p:not(.is-idle) .s7p__bar span#s7pTitle { order: 0; flex: 1; flex-basis: 0; font-weight: 600; opacity: 1; }
+  .s7p:not(.is-idle) .s7p__bar .s7b { margin: 0; flex: none; }
+  .s7p:not(.is-idle) #animBtn { display: none; }
+  body:has([data-page="videos"]:not([hidden]) .s7p:not(.is-idle)) .nav { display: none; }
+}
+@media (max-width: 640px) { .s7fx .sideeq, .s7fx .bigeq { display: none; } }
