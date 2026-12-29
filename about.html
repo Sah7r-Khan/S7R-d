@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="luxe">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Résumé — Saghir Ahmad · S7R-d [Built Different]</title>
+  <meta name="description" content="Résumé of Saghir Ahmad (S7R-d): experience, skills and highlights in Android/ADB tooling, telecom analytics and Windows automation." />
+  <meta name="theme-color" content="#0F0615" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__blob aurora__blob--1"></span>
+    <span class="aurora__blob aurora__blob--2"></span>
+    <span class="grid-overlay"></span>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="index.html" aria-label="S7R-d home">
+        <svg class="brand__logo" viewBox="0 0 268 72" role="img" aria-label="S7R-d [Built Different]">
+          <defs><linearGradient id="bGrad" x1="0" y1="0" x2="268" y2="72" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="var(--accent)"/><stop offset=".55" stop-color="var(--accent-2)"/><stop offset="1" stop-color="var(--purple)"/>
+          </linearGradient></defs>
+          <path d="M40 4 L16 40 H28 L24 68 L52 28 H38 L46 4 Z" fill="url(#bGrad)"/>
+          <text x="74" y="46" font-family="'Space Grotesk','Segoe UI',sans-serif" font-size="42" font-weight="700" fill="url(#bGrad)" letter-spacing="1">S7R-d</text>
+          <text x="76" y="66" font-family="'JetBrains Mono',monospace" font-size="12.5" letter-spacing="5" fill="var(--muted)">BUILT DIFFERENT</text>
+        </svg>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="about.html" class="is-active">Résumé</a>
+        <a href="lab.html">Lab</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <div class="theme-picker" id="themePicker">
+          <button class="theme-picker__btn" id="themeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change theme">
+            <span class="theme-picker__swatch" aria-hidden="true"></span><span class="theme-picker__caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="theme-picker__menu" id="themeMenu" role="menu" aria-label="Themes"></div>
+        </div>
+        <a class="btn btn--sm" href="https://github.com/Sah7r-Khan" target="_blank" rel="noopener">GitHub</a>
+        <button class="nav__burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-head">
+      <a class="back-link" href="index.html"><span class="arrow" aria-hidden="true">←</span> Back home</a>
+      <span class="section__tag">Résumé</span>
+      <h1>Saghir Ahmad</h1>
+      <p>Software developer in Peshawar, Pakistan. I turn repetitive, error-prone work into
+         small, honest tools — across Android, telecom data, Windows and document workflows.</p>
+    </div>
+
+    <section class="section" style="padding-top:0;">
+      <div class="hl-grid">
+        <div class="hl-card reveal"><b>10+</b><span>Shipped projects</span></div>
+        <div class="hl-card reveal"><b>6</b><span>Languages</span></div>
+        <div class="hl-card reveal"><b>5</b><span>Focus areas</span></div>
+        <div class="hl-card reveal"><b>100%</b><span>Honest docs</span></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="section__head" style="text-align:center;margin-inline:auto;">
+        <span class="section__tag">Experience</span>
+        <h2 class="section__title">What I've been building</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal"><span class="tl-when">Now</span><h3>Document services · PLDS</h3>
+          <p>Day-to-day work at Peshawar Legal Documentation Services — organizing, repairing and processing legal records safely and fast.</p></div>
+        <div class="tl-item reveal"><span class="tl-when">S7R-d</span><h3>Telecom analytics — cdr-intel & cdr-enterprise</h3>
+          <p>Call-record analytics: Postgres + Neo4j call graphs, anomaly detection and risk scoring, FastAPI and JDK-only microservices with a React dashboard.</p></div>
+        <div class="tl-item reveal"><span class="tl-when">S7R-d</span><h3>Phone & PC control — PPS and PHONE-PC</h3>
+          <p>ADB tooling, scrcpy mirroring and a laptop-as-smartphone bridge (calls, SMS, data over Bluetooth).</p></div>
+        <div class="tl-item reveal"><span class="tl-when">S7R-d</span><h3>Windows tooling — Theme & Script-Doctor</h3>
+          <p>A local-first Windows customization studio and a PowerShell script checker that uses the real parser and never touches your original.</p></div>
+        <div class="tl-item reveal"><span class="tl-when">S7R-d</span><h3>Documents & multiplatform — Doc-Organizer & Launcher</h3>
+          <p>A document organizer with OCR and repair, plus a Kotlin Multiplatform launcher targeting Android, desktop, iOS, web and a Ktor server.</p></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="section__head" style="text-align:center;margin-inline:auto;">
+        <span class="section__tag">Skills</span>
+        <h2 class="section__title">Languages &amp; proficiency</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skillbar reveal"><div class="skillbar__top"><b>Python</b><span>92%</span></div><div class="skillbar__track"><div class="skillbar__fill" data-pct="92"></div></div></div>
+        <div class="skillbar reveal"><div class="skillbar__top"><b>JavaScript</b><span>86%</span></div><div class="skillbar__track"><div class="skillbar__fill" data-pct="86"></div></div></div>
+        <div class="skillbar reveal"><div class="skillbar__top"><b>TypeScript</b><span>80%</span></div><div class="skillbar__track"><div class="skillbar__fill" data-pct="80"></div></div></div>
+        <div class="skillbar reveal"><div class="skillbar__top"><b>PowerShell</b><span>82%</span></div><div class="skillbar__track"><div class="skillbar__fill" data-pct="82"></div></div></div>
+        <div class="skillbar reveal"><div class="skillbar__top"><b>Java</b><span>74%</span></div><div class="skillbar__track"><div class="skillbar__fill" data-pct="74"></div></div></div>
+        <div class="skillbar reveal"><div class="skillbar__top"><b>Kotlin</b><span>70%</span></div><div class="skillbar__track"><div class="skillbar__fill" data-pct="70"></div></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="brand brand--sm" href="index.html" aria-label="S7R-d home">
+        <svg class="brand__logo" viewBox="0 0 268 72" role="img" aria-label="S7R-d">
+          <defs><linearGradient id="bGradF" x1="0" y1="0" x2="268" y2="72" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="var(--accent)"/><stop offset=".55" stop-color="var(--accent-2)"/><stop offset="1" stop-color="var(--purple)"/>
+          </linearGradient></defs>
+          <path d="M40 4 L16 40 H28 L24 68 L52 28 H38 L46 4 Z" fill="url(#bGradF)"/>
+          <text x="74" y="46" font-family="'Space Grotesk',sans-serif" font-size="42" font-weight="700" fill="url(#bGradF)" letter-spacing="1">S7R-d</text>
+          <text x="76" y="66" font-family="'JetBrains Mono',monospace" font-size="12.5" letter-spacing="5" fill="var(--muted)">BUILT DIFFERENT</text>
+        </svg>
+      </a>
+      <p>© <span id="year">2026</span> Saghir Ahmad. All rights reserved.</p>
+    </div>
+  </footer>
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" hidden>↑</button>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>

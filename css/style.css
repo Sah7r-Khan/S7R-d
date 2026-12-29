@@ -303,3 +303,65 @@ main, .nav { position: relative; z-index: 1; }
   .hero__stats { gap: 1.2rem 1.6rem; }
   .theme-picker__menu { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Multi-page additions: page header, timeline, skill bars, terminal, lab
+   ========================================================================== */
+.page-head { max-width: 760px; margin: clamp(2rem,6vw,4rem) auto clamp(2rem,5vw,3.2rem); text-align: center; }
+.page-head .section__tag { display: block; margin-bottom: .6rem; }
+.page-head h1 { font-size: clamp(2.1rem,5.5vw,3.4rem); letter-spacing: -.02em; }
+.page-head p { color: var(--muted); margin-top: 1rem; font-size: 1.05rem; }
+.back-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--accent); font-weight: 600; font-size: .9rem; margin-bottom: 1rem; }
+.back-link .arrow { transition: transform .25s var(--ease); }
+.back-link:hover .arrow { transform: translateX(-4px); }
+
+/* Timeline */
+.timeline { position: relative; max-width: 760px; margin: 0 auto; padding-left: 2.2rem; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--grad); border-radius: 2px; }
+.tl-item { position: relative; margin-bottom: 1.8rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.3rem; transition: border-color .3s var(--ease), transform .3s var(--ease); }
+.tl-item:hover { border-color: var(--accent); transform: translateX(4px); }
+.tl-item::before { content: ""; position: absolute; left: -2.2rem; top: 1.3rem; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+.tl-when { font-family: "JetBrains Mono", monospace; font-size: .74rem; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+.tl-item h3 { font-size: 1.12rem; margin: .3rem 0; }
+.tl-item p { color: var(--muted); margin: 0; font-size: .95rem; }
+
+/* Skill bars */
+.skills-grid { display: grid; gap: 1.1rem; max-width: 760px; margin: 0 auto; }
+.skillbar__top { display: flex; justify-content: space-between; align-items: baseline; font-size: .92rem; margin-bottom: .45rem; }
+.skillbar__top b { font-weight: 600; }
+.skillbar__top span { font-family: "JetBrains Mono", monospace; font-size: .78rem; color: var(--muted); }
+.skillbar__track { height: 9px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+.skillbar__fill { height: 100%; width: 0; border-radius: 999px; background: var(--grad); transition: width 1.3s var(--ease); }
+
+/* Highlights */
+.hl-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 1rem; max-width: 820px; margin: 0 auto; }
+.hl-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; text-align: center; }
+.hl-card b { font-family: "Space Grotesk", sans-serif; font-size: 2rem; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; display: block; }
+.hl-card span { color: var(--muted); font-size: .9rem; }
+
+/* Terminal (Lab) */
+.terminal { max-width: 780px; margin: 0 auto; background: var(--bg-deep); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.terminal__bar { display: flex; align-items: center; gap: .5rem; padding: .7rem 1rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+.terminal__dot { width: 12px; height: 12px; border-radius: 50%; }
+.terminal__dot--r { background: #FF5F56; } .terminal__dot--y { background: #FFBD2E; } .terminal__dot--g { background: #27C93F; }
+.terminal__title { margin-left: .5rem; font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--muted); }
+.terminal__body { padding: 1.1rem 1.2rem; height: 400px; overflow-y: auto; font-family: "JetBrains Mono", monospace; font-size: .86rem; line-height: 1.7; }
+.terminal__body::-webkit-scrollbar { width: 8px; } .terminal__body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+.t-line { white-space: pre-wrap; word-break: break-word; color: var(--text-2); }
+.t-accent { color: var(--accent); } .t-muted { color: var(--dim); } .t-ok { color: #4ADE80; }
+.t-inline { display: flex; gap: .5rem; align-items: center; }
+.t-prompt { color: var(--accent); font-family: "JetBrains Mono", monospace; }
+.t-input { flex: 1; background: transparent; border: 0; color: var(--text); font-family: "JetBrains Mono", monospace; font-size: .86rem; outline: none; caret-color: var(--accent); }
+.t-hint { text-align: center; color: var(--dim); font-size: .82rem; margin-top: 1rem; font-family: "JetBrains Mono", monospace; }
+
+/* Theme playground */
+.theme-play { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; max-width: 760px; margin: 2.5rem auto 0; }
+.tp { cursor: pointer; border: 1px solid var(--border); border-radius: 12px; padding: .7rem 1rem; display: flex; align-items: center; gap: .6rem; background: var(--surface); color: var(--text); font-size: .88rem; font-weight: 500; transition: border-color .25s var(--ease), transform .25s var(--ease); }
+.tp:hover { transform: translateY(-3px); border-color: var(--accent); }
+.tp__dot { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 2px var(--border); }
+
+/* lab gadgets */
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 1.2rem; max-width: 780px; margin: 2.5rem auto 0; }
+.gadget { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; text-align: center; }
+.gadget h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-family: "JetBrains Mono", monospace; margin-bottom: .8rem; }
+.gadget .big { font-family: "Space Grotesk", sans-serif; font-size: 2rem; font-variant-numeric: tabular-nums; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }

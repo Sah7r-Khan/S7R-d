@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="luxe">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab — S7R-d [Built Different]</title>
+  <meta name="description" content="The S7R-d Lab: an interactive terminal, a live theme playground and real-time gadgets." />
+  <meta name="theme-color" content="#0F0615" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__blob aurora__blob--1"></span>
+    <span class="aurora__blob aurora__blob--2"></span>
+    <span class="grid-overlay"></span>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="index.html" aria-label="S7R-d home">
+        <svg class="brand__logo" viewBox="0 0 268 72" role="img" aria-label="S7R-d [Built Different]">
+          <defs><linearGradient id="bGrad" x1="0" y1="0" x2="268" y2="72" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="var(--accent)"/><stop offset=".55" stop-color="var(--accent-2)"/><stop offset="1" stop-color="var(--purple)"/>
+          </linearGradient></defs>
+          <path d="M40 4 L16 40 H28 L24 68 L52 28 H38 L46 4 Z" fill="url(#bGrad)"/>
+          <text x="74" y="46" font-family="'Space Grotesk','Segoe UI',sans-serif" font-size="42" font-weight="700" fill="url(#bGrad)" letter-spacing="1">S7R-d</text>
+          <text x="76" y="66" font-family="'JetBrains Mono',monospace" font-size="12.5" letter-spacing="5" fill="var(--muted)">BUILT DIFFERENT</text>
+        </svg>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="about.html">Résumé</a>
+        <a href="lab.html" class="is-active">Lab</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <div class="theme-picker" id="themePicker">
+          <button class="theme-picker__btn" id="themeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change theme">
+            <span class="theme-picker__swatch" aria-hidden="true"></span><span class="theme-picker__caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="theme-picker__menu" id="themeMenu" role="menu" aria-label="Themes"></div>
+        </div>
+        <a class="btn btn--sm" href="https://github.com/Sah7r-Khan" target="_blank" rel="noopener">GitHub</a>
+        <button class="nav__burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-head">
+      <a class="back-link" href="index.html"><span class="arrow" aria-hidden="true">←</span> Back home</a>
+      <span class="section__tag">The Lab</span>
+      <h1>Play around.</h1>
+      <p>A little playground — type into the terminal, swap themes live, and watch the real-time gadgets tick.</p>
+    </div>
+
+    <section class="section" style="padding-top:0;">
+      <div class="terminal" id="terminal">
+        <div class="terminal__bar">
+          <span class="terminal__dot terminal__dot--r"></span>
+          <span class="terminal__dot terminal__dot--y"></span>
+          <span class="terminal__dot terminal__dot--g"></span>
+          <span class="terminal__title">s7r-d — bash</span>
+        </div>
+        <div class="terminal__body" id="termBody" role="log" aria-live="polite">
+          <div class="t-line"><span class="t-accent">s7r-d</span> terminal v1.0 — type <span class="t-accent">help</span> and hit enter.</div>
+          <div class="t-inline" id="termInputLine">
+            <span class="t-prompt">s7r-d@built-different:~$</span>
+            <input class="t-input" id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input" />
+          </div>
+        </div>
+      </div>
+      <p class="t-hint">try: help · projects · skills · contact · theme matrix · whoami · clear</p>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="section__head" style="text-align:center;margin-inline:auto;">
+        <span class="section__tag">Theme playground</span>
+        <h2 class="section__title">Pick a vibe</h2>
+      </div>
+      <div class="theme-play" id="themePlay"></div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="section__head" style="text-align:center;margin-inline:auto;">
+        <span class="section__tag">Live</span>
+        <h2 class="section__title">Real-time gadgets</h2>
+      </div>
+      <div class="lab-grid">
+        <div class="gadget"><h3>Peshawar time</h3><div class="big" id="clock">—</div></div>
+        <div class="gadget"><h3>Session uptime</h3><div class="big" id="uptime">00:00</div></div>
+        <div class="gadget"><h3>Public repos</h3><div class="big" id="repoCount">—</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="brand brand--sm" href="index.html" aria-label="S7R-d home">
+        <svg class="brand__logo" viewBox="0 0 268 72" role="img" aria-label="S7R-d">
+          <defs><linearGradient id="bGradF" x1="0" y1="0" x2="268" y2="72" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="var(--accent)"/><stop offset=".55" stop-color="var(--accent-2)"/><stop offset="1" stop-color="var(--purple)"/>
+          </linearGradient></defs>
+          <path d="M40 4 L16 40 H28 L24 68 L52 28 H38 L46 4 Z" fill="url(#bGradF)"/>
+          <text x="74" y="46" font-family="'Space Grotesk',sans-serif" font-size="42" font-weight="700" fill="url(#bGradF)" letter-spacing="1">S7R-d</text>
+          <text x="76" y="66" font-family="'JetBrains Mono',monospace" font-size="12.5" letter-spacing="5" fill="var(--muted)">BUILT DIFFERENT</text>
+        </svg>
+      </a>
+      <p>© <span id="year">2026</span> Saghir Ahmad. All rights reserved.</p>
+    </div>
+  </footer>
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" hidden>↑</button>
+
+  <script src="js/site.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      // ---- theme playground ----
+      var play = document.getElementById("themePlay");
+      (window.S7R_THEMES || []).forEach(function (t) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "tp";
+        b.innerHTML = '<span class="tp__dot" style="background:' + t.dot + '"></span>' + t.name;
+        b.addEventListener("click", function () { if (window.S7R_applyTheme) window.S7R_applyTheme(t.id); });
+        play.appendChild(b);
+      });
+
+      // ---- uptime ----
+      var start = Date.now(), up = document.getElementById("uptime");
+      function pad(n){ return String(n).padStart(2,"0"); }
+      setInterval(function () {
+        var s = Math.floor((Date.now() - start) / 1000);
+        var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), ss = s%60;
+        up.textContent = (h>0 ? pad(h)+":" : "") + pad(m) + ":" + pad(ss);
+      }, 1000);
+
+      // ---- live repo count ----
+      fetch("https://api.github.com/users/Sah7r-Khan")
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){ if(d && typeof d.public_repos === "number") document.getElementById("repoCount").textContent = d.public_repos; })
+        .catch(function(){});
+
+      // ---- terminal ----
+      var body = document.getElementById("termBody");
+      var inputLine = document.getElementById("termInputLine");
+      var input = document.getElementById("termInput");
+      var history = [], hIdx = -1;
+
+      var PROJECTS = [
+        ["PPS", "Android phone control — ADB + scrcpy mirroring"],
+        ["cdr-intel", "Call-record analytics: Postgres + Neo4j, risk scoring"],
+        ["cdr-enterprise", "JDK-only CDR analyzer with React dashboard"],
+        ["PHONE-PC", "Use your laptop as a smartphone over Bluetooth"],
+        ["Doc-Organizer", "Document organizer with OCR + repair"],
+        ["Shopping-Mall", "Mall management system"],
+        ["Theme", "Local-first Windows customization studio"],
+        ["Script-Doctor", "PowerShell script checker (real parser)"],
+        ["S7R-d-Launcher", "Kotlin Multiplatform launcher"]
+      ];
+
+      function out(html, cls) {
+        var d = document.createElement("div");
+        d.className = "t-line" + (cls ? " " + cls : "");
+        d.innerHTML = html;
+        body.insertBefore(d, inputLine);
+      }
+      function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
+      function scroll(){ body.scrollTop = body.scrollHeight; }
+
+      var COMMANDS = {
+        help: function () {
+          out("Available commands:");
+          out("  <span class='t-accent'>about</span>      who is S7R-d");
+          out("  <span class='t-accent'>projects</span>   list shipped projects");
+          out("  <span class='t-accent'>skills</span>     tech stack");
+          out("  <span class='t-accent'>contact</span>    how to reach me");
+          out("  <span class='t-accent'>social</span>     my links");
+          out("  <span class='t-accent'>theme</span> &lt;id&gt; switch theme (luxe|cyber|ember|ocean|matrix|light)");
+          out("  <span class='t-accent'>themes</span>     list themes");
+          out("  <span class='t-accent'>whoami</span>     a little secret");
+          out("  <span class='t-accent'>date</span>       current time (PKT)");
+          out("  <span class='t-accent'>clear</span>      clear the screen");
+        },
+        about: function () {
+          out("Saghir Ahmad — a.k.a. <span class='t-accent'>S7R-d [Built Different]</span>.", "t-ok");
+          out("Software developer in Peshawar, Pakistan. I build practical tools");
+          out("that remove repetitive work: Android/ADB, telecom analytics, Windows");
+          out("automation and document workflows.");
+        },
+        projects: function () {
+          out(PROJECTS.length + " shipped projects:", "t-ok");
+          PROJECTS.forEach(function (p) { out("  <span class='t-accent'>" + esc(p[0]) + "</span> — <span class='t-muted'>" + esc(p[1]) + "</span>"); });
+          out("browse them all: <a href='index.html#projects'>index.html#projects</a>", "t-muted");
+        },
+        skills: function () {
+          out("Languages: <span class='t-accent'>Python · JavaScript · TypeScript · PowerShell · Java · Kotlin</span>");
+          out("Also: FastAPI · React · Postgres · Neo4j · ADB · Ktor · Electron");
+        },
+        contact: function () {
+          out("WhatsApp : <a href='https://wa.me/923119270763' target='_blank' rel='noopener'>+92 311 9270763</a>");
+          out("Email    : <a href='mailto:sgramdkhn@gmail.com'>sgramdkhn@gmail.com</a>");
+          out("GitHub   : <a href='https://github.com/Sah7r-Khan' target='_blank' rel='noopener'>@Sah7r-Khan</a>");
+        },
+        social: function () { this.contact(); },
+        themes: function () {
+          out("themes: " + (window.S7R_THEMES || []).map(function (t) { return "<span class='t-accent'>" + t.id + "</span>"; }).join(" · "));
+          out("use: <span class='t-accent'>theme matrix</span>");
+        },
+        theme: function (arg) {
+          var ok = (window.S7R_THEMES || []).some(function (t) { return t.id === arg; });
+          if (!arg) { out("usage: theme &lt;id&gt; — try 'themes'", "t-muted"); return; }
+          if (ok && window.S7R_applyTheme) { window.S7R_applyTheme(arg); out("theme → <span class='t-accent'>" + esc(arg) + "</span>", "t-ok"); }
+          else out("unknown theme: " + esc(arg) + " (try 'themes')", "t-muted");
+        },
+        whoami: function () { out("you are a visitor with great taste. 😎", "t-ok"); },
+        date: function () {
+          try { out(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", dateStyle: "full", timeStyle: "medium" }).format(new Date()) + " (PKT)"); }
+          catch (e) { out(new Date().toString()); }
+        },
+        clear: function () {
+          Array.prototype.slice.call(body.querySelectorAll(".t-line")).forEach(function (n) { n.remove(); });
+        },
+        sudo: function () { out("nice try. 🙂", "t-muted"); },
+        ls: function () { this.projects(); },
+        echo: function (arg) { out(esc(arg || "")); }
+      };
+
+      function run(raw) {
+        var line = raw.trim();
+        out("<span class='t-prompt'>s7r-d@built-different:~$</span> " + esc(line));
+        if (!line) return;
+        history.unshift(line); hIdx = -1;
+        var parts = line.split(/\s+/);
+        var cmd = parts[0].toLowerCase();
+        var arg = parts.slice(1).join(" ");
+        if (COMMANDS[cmd]) { try { COMMANDS[cmd](arg); } catch (e) { out("error running command", "t-muted"); } }
+        else out("command not found: " + esc(cmd) + " — type <span class='t-accent'>help</span>", "t-muted");
+        scroll();
+      }
+
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { run(input.value); input.value = ""; }
+        else if (e.key === "ArrowUp") { if (hIdx < history.length - 1) { hIdx++; input.value = history[hIdx] || ""; } e.preventDefault(); }
+        else if (e.key === "ArrowDown") { if (hIdx > 0) { hIdx--; input.value = history[hIdx] || ""; } else { hIdx = -1; input.value = ""; } e.preventDefault(); }
+      });
+      document.getElementById("terminal").addEventListener("click", function () { input.focus(); });
+      COMMANDS.help(); scroll();
+    });
+  </script>
+</body>
+</html>
