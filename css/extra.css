@@ -399,3 +399,31 @@ body > .tk { position: fixed; top: 0; left: 0; right: 0; z-index: 120; height: 2
   .wide-nav .nav__links a { width: auto; border-bottom: 1px solid transparent; padding: .35rem .2rem; min-width: 0; }
   .wide-nav .nav__burger { display: none; }
 }
+/* bigger logo that never gets squeezed */
+.nav .brand { flex: none; }
+.nav .brand__logo { width: 190px; height: auto; max-width: none; }
+.vhead .phead__logo { width: 40px; height: 40px; }
+.vhead .phead__name { font-size: 1.15rem; }
+.vhead .phead__sub { font-size: .55rem; }
+@media (min-width: 1101px) and (max-width: 1359px) {
+  .wide-nav .brand__logo { width: 150px; }
+  .wide-nav .nav__inner { padding-inline: .6rem; gap: .35rem; }
+  .wide-nav .nav__links { gap: 0; } .wide-nav .nav__links a { font-size: .6rem; padding-inline: .14rem; }
+  .wide-nav .nav__gh { font-size: 0; gap: 0; }
+  .wide-nav .nav__actions { gap: .2rem; }
+}
+@media (max-width: 640px) {
+  .nav .nav__inner { padding-inline: .6rem; gap: .35rem; }
+  .nav .brand__logo { width: 132px; }
+  .nav .nav__actions { gap: .2rem; }
+  .nav .nav__actions > * { font-size: .7rem; }
+  .nav .nav__actions .theme-picker__btn { padding-inline: .45rem; min-width: 0; }
+  .nav .nav__actions > .btn--sm, .wide-nav .nav__actions > .nav__gh { display: none; }
+}
+@media (max-width: 640px) {
+  .nav .brand__logo { width: 126px; }
+  .nav .nav__actions > * { padding-inline: .4rem; min-width: 0; }
+  .nav #searchBtn { display: none; }
+  .nav .nav__burger { width: 34px; flex: none; }
+}
+@media (max-width: 340px) { .nav .brand__logo { width: 108px; } .nav .nav__inner { padding-inline: .4rem; gap: .15rem; } .nav .nav__actions { gap: .1rem; } .nav .nav__actions > * { font-size: .62rem; padding-inline: .3rem; } }
