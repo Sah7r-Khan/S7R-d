@@ -36,14 +36,14 @@
   }
   var found = [], queue = [], at = -1;
   function step(n) { if (!queue.length) return; at = (at + n + queue.length) % queue.length; watch(queue[at]); }
-  function stop() { frame.textContent = ""; $("s7p").hidden = true; $("s7p").classList.remove("is-playing"); }
+  function stop() { frame.textContent = ""; $("s7p").hidden = true; $("s7p").classList.remove("is-playing"); document.body.classList.remove("s7-live"); }
   $("s7pPrev").onclick = function () { step(-1); };
   $("s7pNext").onclick = function () { step(1); };
   $("s7pWide").onclick = function () { $("s7p").classList.toggle("is-wide"); };
   $("s7pFull").onclick = function () { var x = frame.requestFullscreen || frame.webkitRequestFullscreen; if (x) x.call(frame); else S.toast("Use the full screen button inside the video"); };
   $("s7pClose").onclick = stop;
   var now = null, box = $("s7p");
-  function animate(on) { box.classList.toggle("is-playing", on); }
+  function animate(on) { box.classList.toggle("is-playing", on); document.body.classList.toggle("s7-live", on); }
   /* the embedded player reports play / pause / end, so the animation follows it */
   window.addEventListener("message", function (e) {
     var f = frame.querySelector("iframe");

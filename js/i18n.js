@@ -2,6 +2,22 @@
 (function () {
   "use strict";
   var UR = {
+ "Player features": "Player ki khoobiyan",
+ "Find videos and play them on this page.": "Videos talash karein aur isi page par chalayein.",
+ "Popular videos in Pakistan when the page opens.": "Page khulte hi Pakistan ki mashhoor videos.",
+ "Previous and Next": "Pichli aur Agli",
+ "Move through your list of videos.": "Apni videos ki list me aage peeche jayein.",
+ "Theatre and full screen": "Bari aur poori screen",
+ "Make the video bigger.": "Video ko bara karein.",
+ "Speed, quality, captions": "Raftar, quality, subtitles",
+ "Use the settings inside the video, where available.": "Video ke andar wali settings, jahan available hon.",
+ "Share the video with anyone.": "Video kisi ko bhi bhejein.",
+ "Light and dark": "Light aur dark",
+ "Choose how the player looks.": "Player ka rang chunein.",
+ "Saved only in your browser.": "Sirf aap ke browser me save.",
+ "Change the page language.": "Page ki zaban badlein.",
+ "Waves, shapes and bars while a video plays.": "Video chalte waqt lehrein, shaklein aur bars.",
+
  "Animation: on": "Animation: on",
  "Animation: off": "Animation: band",
 
