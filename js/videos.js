@@ -26,7 +26,7 @@
     var f = el("iframe"); f.src = src; f.title = item.title || "YouTube video"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
     f.addEventListener("load", function () { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1 }), "*"); });
     animate(true);
-    frame.textContent = ""; frame.appendChild(f); $("s7p").hidden = false; $("s7pTitle").textContent = item.title || "";
+    frame.textContent = ""; frame.appendChild(f); $("s7p").classList.remove("is-idle"); $("s7pTitle").textContent = item.title || "";
   }
   function watch(item) {
     play(item);
@@ -36,7 +36,7 @@
   }
   var found = [], queue = [], at = -1;
   function step(n) { if (!queue.length) return; at = (at + n + queue.length) % queue.length; watch(queue[at]); }
-  function stop() { frame.textContent = ""; $("s7p").hidden = true; $("s7p").classList.remove("is-playing"); document.body.classList.remove("s7-live"); }
+  function stop() { S.playerIdle(); $("s7p").classList.remove("is-playing"); document.body.classList.remove("s7-live"); }
   $("s7pPrev").onclick = function () { step(-1); };
   $("s7pNext").onclick = function () { step(1); };
   $("s7pWide").onclick = function () { $("s7p").classList.toggle("is-wide"); };

@@ -40,12 +40,17 @@
       });
     }).catch(function () { if (mine !== ticket) return; at = 0; $("ckWx").textContent = "Weather not available"; at = Date.now(); });
   }
+  /* precise location if allowed; otherwise an approximate one from the network address */
+  function save(lat, lon) { coords = { lat: +Number(lat).toFixed(2), lon: +Number(lon).toFixed(2) }; S.store("s7r-coords", coords); weather(); }
+  function byNetwork() {
+    json("https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=en").then(function (d) {
+      if (typeof d.latitude !== "number") throw new Error();
+      save(d.latitude, d.longitude); S.toast("Approximate location shown");
+    }).catch(function () { S.toast("Location is not available"); });
+  }
   $("ckLoc").onclick = function () {
-    if (!navigator.geolocation) { S.toast("Location is not available"); return; }
-    navigator.geolocation.getCurrentPosition(function (g) {
-      /* rounded to about 1 km before it is saved or sent */
-      coords = { lat: +g.coords.latitude.toFixed(2), lon: +g.coords.longitude.toFixed(2) }; S.store("s7r-coords", coords); weather();
-    }, function () { S.toast("Location permission was not given"); }, { timeout: 15000 });
+    if (!navigator.geolocation) return byNetwork();
+    navigator.geolocation.getCurrentPosition(function (g) { save(g.coords.latitude, g.coords.longitude); }, byNetwork, { timeout: 8000, maximumAge: 600000 });
   };
   window.addEventListener("online", function () { at = 0; });
   window.addEventListener("offline", function () { $("ckWx").textContent = "Offline"; });

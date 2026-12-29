@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   var UR = {
+ "Approximate location shown": "Andazan location dikhayi gayi",
+
  "Use my location": "Meri location istemal karein",
  "Weather not available": "Mausam dastiyab nahi",
  "Location is not available": "Location dastiyab nahi",
