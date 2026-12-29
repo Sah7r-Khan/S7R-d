@@ -58,3 +58,4 @@
 .s7b--main { background: var(--grad); border-color: transparent; color: #fff; }
 @media (max-width: 620px) { .s7p__ctl .s7b span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .s7p__ctl .s7b { padding: .7rem; } .s7p__bar span#s7pTitle { order: 3; flex-basis: 100%; } .s7p__bar .s7b { margin-left: auto; } }
 .s7p:not(.is-wide) { max-width: clamp(320px, calc((100vh - 250px) * 16 / 9), 900px); }
+.s7p-title { display: block; width: min(330px, 100%); height: auto; margin: .4rem 0 .6rem; }
