@@ -34,7 +34,9 @@
       return json("https://api.open-meteo.com/v1/forecast?latitude=" + p.lat + "&longitude=" + p.lon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code").then(function (d) {
         if (mine !== ticket) return;
         var c = d.current;
-        $("ckWx").textContent = (S.sky[c.weather_code] || "") + "  " + Math.round(c.temperature_2m) + "°C · 💧" + c.relative_humidity_2m + "% · 💨 " + Math.round(c.wind_speed_10m) + " km/h";
+        var sky = (S.sky[c.weather_code] || "").split(" "), more = S.el("span", "clk__extra", " · 💧" + c.relative_humidity_2m + "% · 💨 " + Math.round(c.wind_speed_10m) + " km/h");
+        var word = S.el("span", "clk__extra", " " + sky.slice(1).join(" "));
+        $("ckWx").textContent = sky[0] + " "; $("ckWx").appendChild(document.createTextNode(Math.round(c.temperature_2m) + "°C")); $("ckWx").appendChild(word); $("ckWx").appendChild(more);
       });
     }).catch(function () { if (mine !== ticket) return; at = 0; $("ckWx").textContent = "Weather not available"; at = Date.now(); });
   }
