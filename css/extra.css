@@ -230,3 +230,5 @@ body[data-view-page="videos"] .nav__links { top: 106px; }
 }
 .clk { max-width: 250px; }
 @media (max-width: 640px) { .clk { max-width: 94px; } .vhead .phead__name { font-size: clamp(.8rem, 3.6vw, 1.3rem); } .vhead .phead__logo { width: 28px; border-radius: 9px; } .vphoto { width: 52px; } .vhead { gap: .3rem; padding: .45rem; } }
+.vhead { grid-template-columns: auto auto minmax(0, 1fr); justify-content: start; }
+.vhead .clk { justify-self: end; }
