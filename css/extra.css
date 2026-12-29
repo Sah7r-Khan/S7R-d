@@ -201,3 +201,16 @@ body[data-view-page="videos"] .nav__links { top: 106px; }
 @keyframes sideq { from { transform: scaleX(.15); } to { transform: scaleX(1); } }
 .no-anim .yt-search, .no-anim .tk, .no-anim > .tk { animation: none !important; }
 [data-page="videos"].no-anim > .tk { animation: none; }
+/* clock card and larger photo on the player page */
+.vhead { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+.vhead .section__head.has-photo { flex: 1 1 520px; margin: 0; padding-right: 240px; min-height: 230px; }
+.vhead .side-photo { width: 220px; }
+.clk { flex: 0 1 290px; margin-inline: auto; text-align: center; padding: 1rem; border-radius: 20px; border: 2px solid transparent; background: linear-gradient(var(--bg-deep), var(--bg-deep)) padding-box, var(--grad) border-box; box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 35%, transparent); }
+.clk__time { font-family: "JetBrains Mono", monospace; font-size: 2.3rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent); white-space: nowrap; }
+.clk__time em { font-style: normal; animation: ckblink 1s steps(2, start) infinite; }
+.clk__time small { font-size: .85rem; margin-left: .3rem; color: var(--muted); }
+.clk__date, .clk__place { font-size: .85rem; color: var(--muted); margin-top: .2rem; }
+.clk__wx { margin-top: .5rem; font-weight: 600; font-size: .95rem; }
+.clk__btn { margin-top: .6rem; cursor: pointer; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); padding: .4rem .9rem; font-size: .78rem; }
+@keyframes ckblink { to { visibility: hidden; } }
+@media (max-width: 700px) { .vhead .section__head.has-photo { flex-basis: 100%; padding-right: 0; min-height: 0; display: flex; flex-direction: column; } .vhead .side-photo { position: static; transform: none; width: min(230px, 66vw); order: -1; align-self: center; margin-bottom: .8rem; } .clk { flex-basis: 100%; } }

@@ -2,6 +2,11 @@
 (function () {
   "use strict";
   var UR = {
+ "Use my location": "Meri location istemal karein",
+ "Weather not available": "Mausam dastiyab nahi",
+ "Location is not available": "Location dastiyab nahi",
+ "Location permission was not given": "Location ki ijazat nahi di gayi",
+
  "Player features": "Player ki khoobiyan",
  "Find videos and play them on this page.": "Videos talash karein aur isi page par chalayein.",
  "Popular videos in Pakistan when the page opens.": "Page khulte hi Pakistan ki mashhoor videos.",

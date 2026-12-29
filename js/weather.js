@@ -3,6 +3,7 @@
   "use strict";
   var S = window.S7R, el = S.el;
   var SKY = { 0: "☀️ Clear", 1: "🌤 Mostly clear", 2: "⛅ Partly cloudy", 3: "☁️ Cloudy", 45: "🌫 Fog", 48: "🌫 Fog", 51: "🌦 Drizzle", 53: "🌦 Drizzle", 55: "🌦 Drizzle", 61: "🌧 Light rain", 63: "🌧 Rain", 65: "🌧 Heavy rain", 71: "🌨 Snow", 73: "🌨 Snow", 75: "🌨 Heavy snow", 80: "🌦 Showers", 81: "🌧 Showers", 82: "⛈ Heavy showers", 95: "⛈ Thunderstorm", 96: "⛈ Thunderstorm", 99: "⛈ Thunderstorm" };
+  S.sky = SKY;
   function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("Weather service error"); return r.json(); }); }
   S.extraTools.push({ id: "weather", ic: "⛅", cat: "Live", title: "Weather", desc: "Live weather for any city.",
     fields: [["city", "City", "text", "Peshawar"]], actions: [["Show weather", function (v) {
