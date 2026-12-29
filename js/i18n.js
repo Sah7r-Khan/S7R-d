@@ -2,6 +2,22 @@
 (function () {
   "use strict";
   var UR = {
+ "Search and watch here. Videos come from YouTube.": "Yahin talash karein aur dekhein. Videos YouTube se aati hain.",
+ "Search videos": "Videos talash karein",
+ "⏮ Previous": "⏮ Pichli",
+ "Next ⏭": "Agli ⏭",
+ "Theatre mode": "Bari screen",
+ "Full screen": "Poori screen",
+ "Close": "Band karein",
+
+ "Popular videos": "Mashhoor videos",
+ "Search results": "Talash ke nataij",
+ "Load more": "Mazeed dikhayein",
+ "Recently watched": "Haal me dekhi gayi",
+ "More options": "Mazeed options",
+ "Loading\u2026": "Load ho raha hai…",
+ "Search is not set up yet.": "Search abhi set up nahi hai.",
+
  "Video conversion runs in real time (a 5 minute video takes 5 minutes). The format depends on your browser. Keep this tab open.": "Video conversion real time me hoti hai (5 minute ki video = 5 minute). Format aap ke browser par depend karta hai. Tab khula rakhein.",
  "Works best on a plain background: passport photo, product, signature. Use the brush on difficult backgrounds.": "Saada (plain) background par behtareen — passport photo, product, signature. Mushkil background par brush se saaf karein.",
  "Every .js file in /extensions is an extension. (VS Code marketplace extensions do not run here.)": "/extensions folder ki har .js file ek extension hai. (VS Code marketplace ki extensions yahan nahi chaltin.)",

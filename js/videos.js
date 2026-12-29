@@ -21,49 +21,76 @@
     return m && /^[\w-]{11}$/.test(m) ? { v: m } : null;
   }
   function play(item) {
-    var src = "https://www.youtube-nocookie.com/embed/" + (item.v ? item.v + "?rel=0" : "videoseries?list=" + item.list);
+    var src = "https://www.youtube-nocookie.com/embed/" + (item.v ? item.v + "?autoplay=1&rel=0&playsinline=1" : "videoseries?list=" + item.list);
     var f = el("iframe"); f.src = src; f.title = item.title || "YouTube video"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.textContent = ""; frame.appendChild(f);
+    frame.textContent = ""; frame.appendChild(f); $("s7p").hidden = false; $("s7pTitle").textContent = item.title || "";
   }
-  function card(item, parent, removable) {
-    var box = el("div", "ytcard"), b = el("button", "ytcard__play"); b.type = "button";
+  function watch(item) {
+    play(item);
+    saved = saved.filter(function (s) { return !(s.v === item.v && s.list === item.list); });
+    saved.unshift(item); saved = saved.slice(0, 12); S.store("s7r-yt", saved); render();
+    $("s7p").scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  var found = [], queue = [], at = -1;
+  function step(n) { if (!queue.length) return; at = (at + n + queue.length) % queue.length; watch(queue[at]); }
+  function stop() { frame.textContent = ""; $("s7p").hidden = true; }
+  $("s7pPrev").onclick = function () { step(-1); };
+  $("s7pNext").onclick = function () { step(1); };
+  $("s7pWide").onclick = function () { $("s7p").classList.toggle("is-wide"); };
+  $("s7pFull").onclick = function () { var x = frame.requestFullscreen || frame.webkitRequestFullscreen; if (x) x.call(frame); else S.toast("Use the full screen button inside the video"); };
+  $("s7pClose").onclick = stop;
+  function card(item, parent) {
+    var b = el("button", "ytcard ytcard__play"); b.type = "button";
     if (item.v) { var img = el("img"); img.src = "https://i.ytimg.com/vi/" + item.v + "/mqdefault.jpg"; img.alt = ""; img.loading = "lazy"; b.appendChild(img); }
-    b.appendChild(el("span", "", item.title || (item.v ? "Video " + item.v : "Playlist")));
-    b.onclick = function () { play(item); frame.scrollIntoView({ block: "center", behavior: "smooth" }); };
-    box.appendChild(b);
-    if (removable) { var x = el("button", "btn btn--sm btn--ghost", "Remove"); x.type = "button"; x.onclick = function () { saved = saved.filter(function (s) { return s !== item; }); S.store("s7r-yt", saved); render(); }; box.appendChild(x); }
-    parent.appendChild(box);
+    var t = el("span", "", item.title || (item.v ? "Video " + item.v : "Playlist")); t.setAttribute("data-noi18n", ""); b.appendChild(t);
+    if (item.by) { var by = el("small", "", item.by); by.setAttribute("data-noi18n", ""); b.appendChild(by); }
+    b.onclick = function () { queue = parent === results ? found : saved.slice(); at = queue.indexOf(item); watch(item); };
+    parent.appendChild(b);
   }
-  function render() { list.textContent = ""; $("ytEmpty").hidden = saved.length > 0; saved.forEach(function (i) { card(i, list, true); }); }
+  function render() { list.textContent = ""; $("ytSavedHead").hidden = !saved.length; saved.forEach(function (i) { card(i, list); }); }
 
   $("ytForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var item = parse($("ytUrl").value);
     if (!item) { S.toast("Paste a valid YouTube link"); return; }
-    play(item);
-    if (!saved.some(function (s) { return s.v === item.v && s.list === item.list; })) { saved.unshift(item); saved = saved.slice(0, 30); S.store("s7r-yt", saved); render(); }
-    $("ytUrl").value = "";
+    watch(item); $("ytUrl").value = "";
   });
 
-  $("ytKey").value = S.load("s7r-yt-key", "");
-  $("ytSearch").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var q = $("ytQuery").value.trim(), own = $("ytKey").value.trim(), key = own || siteKey;
-    if (!q) return;
-    if (!key) { window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(q), "_blank", "noopener"); return; }
+  var decoder = document.createElement("textarea"), query = "", token = "", ticket = 0;
+  function plain(s) { decoder.innerHTML = s; return decoder.value; }
+  /* empty query = popular videos in Pakistan */
+  function load(more) {
+    var own = $("ytKey").value.trim(), key = own || siteKey, mine = ++ticket, status = $("ytStatus");
     S.store("s7r-yt-key", own);
-    results.textContent = "Searching…";
-    fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&q=" + encodeURIComponent(q) + "&key=" + encodeURIComponent(key))
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (d.error) throw new Error(d.error.message);
-        results.textContent = d.items.length ? "" : "No results";
-        var t = document.createElement("textarea");
-        d.items.forEach(function (i) { t.innerHTML = i.snippet.title; card({ v: i.id.videoId, title: t.value }, results, false); });
-      })
-      .catch(function (e) { results.textContent = "Search failed: " + e.message.replace(/<[^>]+>/g, ""); });
-  });
+    if (!more) { results.textContent = ""; token = ""; found = []; }
+    $("ytMore").hidden = true;
+    $("ytHeading").textContent = query ? "Search results" : "Popular videos";
+    if (!key) { status.textContent = "Search is not set up yet."; return; }
+    status.textContent = "Loading…";
+    var url = "https://www.googleapis.com/youtube/v3/" + (query
+      ? "search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&q=" + encodeURIComponent(query)
+      : "videos?part=snippet&chart=mostPopular&regionCode=PK&maxResults=12") + (more ? "&pageToken=" + encodeURIComponent(token) : "") + "&key=" + encodeURIComponent(key);
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      if (mine !== ticket) return;
+      if (d.error) throw new Error(d.error.message);
+      (d.items || []).forEach(function (i) {
+        var item = { v: typeof i.id === "string" ? i.id : i.id.videoId, title: plain(i.snippet.title), by: plain(i.snippet.channelTitle || "") };
+        found.push(item); card(item, results);
+      });
+      status.textContent = results.children.length ? "" : "No results";
+      token = d.nextPageToken || ""; $("ytMore").hidden = !token;
+    }).catch(function (e) {
+      if (mine !== ticket) return;
+      status.textContent = "Search failed: " + e.message.replace(/<[^>]+>/g, "");
+    });
+  }
+  $("ytKey").value = S.load("s7r-yt-key", "");
+  $("ytSearch").addEventListener("submit", function (e) { e.preventDefault(); query = $("ytQuery").value.trim(); $("ytQuery").blur(); load(false); });
+  $("ytMore").addEventListener("click", function () { load(true); });
 
-  if (channel) play({ list: "UU" + channel.slice(2), title: "My uploads" });
-  render();
+  /* load the first videos only when the page is opened, to save quota */
+  var started = false;
+  function open() { if (!started && location.hash === "#videos") { started = true; load(false); } }
+  window.addEventListener("hashchange", function () { open(); if (location.hash !== "#videos") stop(); });
+  render(); open();
 })();
