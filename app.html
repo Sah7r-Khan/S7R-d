@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="luxe">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tools and Studio — S7R-d [Built Different]</title>
+  <meta name="description" content="Saghir Ahmad (S7R-d) — software developer in Peshawar, Pakistan. Android & ADB tooling, telecom/CDR analytics, Windows automation and document workflows." />
+  <meta name="author" content="Saghir Ahmad" />
+  <meta name="theme-color" content="#0F0615" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Saghir Ahmad — S7R-d [Built Different]" />
+  <meta property="og:description" content="Android & ADB tooling, telecom analytics, Windows automation and document workflows." />
+  <meta property="og:image" content="assets/banner/banner-dark.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/extra.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- realtime: scroll progress -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <!-- futuristic: cursor spotlight + aurora -->
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__blob aurora__blob--1"></span>
+    <span class="aurora__blob aurora__blob--2"></span>
+    <span class="aurora__blob aurora__blob--3"></span>
+    <span class="grid-overlay"></span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="index.html" aria-label="S7R-d — Built Different, home">
+        <svg class="brand__logo" viewBox="0 0 268 72" role="img" aria-label="S7R-d [Built Different]">
+          <defs>
+            <linearGradient id="bGrad" x1="0" y1="0" x2="268" y2="72" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="var(--accent)"/>
+              <stop offset=".55" stop-color="var(--accent-2)"/>
+              <stop offset="1" stop-color="var(--purple)"/>
+            </linearGradient>
+          </defs>
+          <path d="M40 4 L16 40 H28 L24 68 L52 28 H38 L46 4 Z" fill="url(#bGrad)"/>
+          <text x="74" y="46" font-family="'Space Grotesk','Segoe UI',sans-serif" font-size="42" font-weight="700" fill="url(#bGrad)" letter-spacing="1">S7R-d</text>
+          <text x="76" y="66" font-family="'JetBrains Mono',monospace" font-size="12.5" letter-spacing="5" fill="var(--muted)">BUILT DIFFERENT</text>
+        </svg>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">Résumé</a>
+        <a href="lab.html">Lab</a>
+        <a href="#services">Services</a>
+        <a href="#tools">Tools</a>
+        <a href="#studio">Studio</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#videos">Videos</a>
+        <a href="#media">Media</a>
+        <a href="#guides">Guides</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="theme-picker__btn" id="searchBtn" type="button" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)">🔍</button>
+        <div class="theme-picker" id="themePicker">
+          <button class="theme-picker__btn" id="themeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change theme">
+            <span class="theme-picker__swatch" id="themeSwatch" aria-hidden="true"></span>
+            <span class="theme-picker__caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="theme-picker__menu" id="themeMenu" role="menu" aria-label="Themes"></div>
+        </div>
+        <a class="btn btn--sm" href="https://github.com/Sah7r-Khan" target="_blank" rel="noopener">GitHub</a>
+        <button class="nav__burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div data-page="home">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow">
+          <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+          <span id="availability">Peshawar, Pakistan</span>
+          <span class="clock" id="clock" aria-label="Local time">--:--:--</span>
+        </p>
+        <h1 class="hero__title">
+          I build <span class="grad rotator" id="rotator" aria-live="polite">practical tools</span><br />
+          that remove repetitive work.
+        </h1>
+        <p class="hero__lead">
+          I'm <strong>Saghir Ahmad</strong> — desktop apps, Android &amp; ADB utilities,
+          telecom analytics and Windows automation, under the <span class="nowrap">S7R-d [Built Different]</span> name.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary magnetic" href="#projects">View projects</a>
+          <a class="btn btn--ghost magnetic" href="#studio">Open Code Studio</a>
+          <a class="btn btn--ghost magnetic" href="#tools">Free tools</a>
+        </div>
+        <ul class="hero__stats" id="heroStats" aria-label="At a glance">
+          <li><strong data-count="10" id="statRepos">10</strong><span>Public projects</span></li>
+          <li><strong data-count="6">6</strong><span>Languages shipped</span></li>
+          <li><strong data-count="0" id="statFollowers">0</strong><span>GitHub followers</span></li>
+          <li><strong data-count="5">5</strong><span>Focus areas</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--tight"><div class="container quick">
+      <a class="quick__card" href="#tools"><span>🧰</span><strong>Toolbox</strong><small>AI, photo editor, PDF, developer and 25+ tools</small></a>
+      <a class="quick__card" href="#studio"><span>🧑‍💻</span><strong>Code Studio</strong><small>A VS Code style editor in your browser</small></a>
+      <a class="quick__card" href="#terminal"><span>⌨️</span><strong>Terminal</strong><small>Files, pipes, scripts and shortcuts</small></a>
+      <a class="quick__card" href="#guides"><span>📚</span><strong>Guides</strong><small>ADB, Git and PowerShell cheatsheets</small></a>
+    </div></section>
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">01 — About</span>
+          <h2 class="section__title">What I care about</h2>
+        </div>
+        <div class="about">
+          <div class="about__lead reveal">
+            <p>
+              My day-to-day work is around document services at
+              <strong>Peshawar Legal Documentation Services (PLDS)</strong>, so a lot of what I
+              build is about organizing, repairing and processing records quickly and safely.
+            </p>
+            <p>Everything I publish carries the <strong>S7R-d [Built Different]</strong> name.</p>
+          </div>
+          <ul class="about__cards">
+            <li class="reveal"><h3>Real problems</h3><p>Tools that solve an everyday problem and are simple to run.</p></li>
+            <li class="reveal"><h3>Honest docs</h3><p>Every repo says what is tested and what is not.</p></li>
+            <li class="reveal"><h3>Safe defaults</h3><p>API keys, dry runs, and never touching the original file.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Focus -->
+    <section class="section" id="focus">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">03 — Focus</span>
+          <h2 class="section__title">What I build</h2>
+        </div>
+        <div class="focus" id="focus-grid"></div>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section class="section section--alt" id="stack">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">04 — Stack</span>
+          <h2 class="section__title">Tech stack</h2>
+        </div>
+        <div class="stack" id="stack-grid"></div>
+      </div>
+    </section>
+
+    </div>
+    <div data-page="projects" hidden>
+    <!-- Projects -->
+    <section class="section section--alt" id="projects">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">02 — Work</span>
+          <h2 class="section__title">Featured projects</h2>
+          <p class="section__sub">Pulled from my public repositories. Search or filter by focus.</p>
+        </div>
+
+        <div class="projects__controls reveal">
+          <div class="search">
+            <span class="search__icon" aria-hidden="true">⌕</span>
+            <input type="search" id="projectSearch" placeholder="Search projects, tech…" aria-label="Search projects" autocomplete="off" />
+          </div>
+          <div class="filters" id="filters" aria-label="Filter projects by focus"></div>
+          <div class="sortbar"><span id="projectCount" aria-live="polite"></span><select id="projectSort" aria-label="Sort projects"><option value="featured">Featured</option><option value="name">Name A–Z</option><option value="lang">Language</option></select></div>
+        </div>
+        <div class="projects" id="projects-grid" aria-live="polite"></div>
+        <p class="projects__empty" id="projectsEmpty" hidden>No projects match that search.</p>
+      </div>
+    </section>
+
+    </div>
+    <div data-page="services" hidden><section class="section"><div class="container">
+      <div class="section__head has-photo"><span class="section__tag">Services</span><h1 class="section__title">What I can build for you</h1><p class="section__sub">Describe your work and send the ready message by WhatsApp or email.</p><img class="side-photo" src="assets/photo/saghir.png" alt="Saghir Ahmad" width="340" height="346" /></div>
+      <div class="focus" id="serviceGrid"></div>
+      <form class="tool request" id="reqForm">
+        <h2 class="tool__title">Project request</h2>
+        <label class="field"><span>Your name</span><input id="reqName" required></label>
+        <label class="field"><span>Type of work</span><select id="reqType"></select></label>
+        <label class="field"><span>Detail</span><textarea id="reqText" rows="5" required></textarea></label>
+        <div class="tool__actions"><button class="btn btn--sm btn--primary" type="submit">Create message</button></div>
+        <div id="reqResult" hidden><pre class="tool__out" id="reqOut"></pre><div class="tool__actions"><button type="button" class="btn btn--sm btn--ghost" id="reqCopy">Copy</button><a class="btn btn--sm btn--ghost" id="reqWa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn btn--sm btn--ghost" id="reqMail">Email</a></div></div>
+      </form>
+    </div></section></div>
+    <div data-page="tools" hidden><section class="section ws-tools"><div class="container container--wide">
+      <div class="ws-head has-photo"><img class="side-photo" src="assets/photo/saghir.png" alt="Saghir Ahmad" width="340" height="346" /><div><h1>🧰 Toolbox</h1><p>Photo, PDF and developer tools. Your files are never uploaded.</p></div>
+        <input type="search" id="toolSearch" data-nohot placeholder="Search tools…" aria-label="Search tools"></div>
+      <div class="filters" id="toolFilters"></div>
+      <div class="ws-body"><div class="toolgrid" id="toolGrid"></div><div id="toolPanes"></div></div>
+          </div></section></div>
+    <div data-page="media" hidden><section class="section"><div class="container">
+      <div class="section__head has-photo"><span class="section__tag">Media</span><h1 class="section__title">Media studio</h1><p class="section__sub">Converter, lyric video maker and player. Your files never leave your device.</p><img class="side-photo" src="assets/photo/saghir.png" alt="Saghir Ahmad" width="340" height="346" /></div>
+      <div class="filters" id="mediaTabs"><button type="button" class="filter is-active" data-tab="conv">Converter</button><button type="button" class="filter" data-tab="lyric">Lyric video</button><button type="button" class="filter" data-tab="play">Player</button></div>
+      <div id="media-conv">
+        <form class="tool media" id="convForm">
+          <h2 class="tool__title">Video / audio converter</h2>
+          <label class="field"><span>File</span><input type="file" id="convFile" accept="video/*,audio/*"></label>
+          <div class="grid2">
+            <label class="field"><span>Output</span><select id="convTo"><option value="mp3">MP3 audio (also from video)</option><option value="video">Video (MP4 or WebM)</option></select></label>
+            <label class="field"><span>MP3 quality</span><select id="convRate"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="320">320 kbps</option></select></label>
+            <label class="field"><span>Video height</span><select id="convSize"><option value="0">Original</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></label>
+            <label class="field"><span>Trim start (seconds)</span><input type="number" id="convStart" min="0" step="0.1" placeholder="0"></label>
+            <label class="field"><span>Trim end (seconds)</span><input type="number" id="convEnd" min="0" step="0.1" placeholder="to the end"></label>
+          </div>
+          <div class="tool__actions"><button class="btn btn--sm btn--primary" type="submit">Convert</button><button type="button" class="btn btn--sm btn--ghost" id="convCancel">Cancel</button></div>
+          <p class="side-note">Video conversion runs in real time (a 5 minute video takes 5 minutes). The format depends on your browser. Keep this tab open.</p>
+          <progress id="convBar" max="1" value="0" hidden></progress><pre class="tool__out" id="convStatus" role="status" hidden></pre><div class="media__result" id="convResult"></div>
+        </form>
+      </div>
+      <div id="media-lyric" hidden>
+        <div class="tool media">
+          <h2 class="tool__title">Lyric video maker</h2>
+          <canvas id="lyCanvas" width="1280" height="720"></canvas>
+          <div class="tool__actions"><button type="button" class="btn btn--sm btn--ghost" id="lyPlay">Play / Pause</button><button type="button" class="btn btn--sm btn--ghost" id="lyRestart">⏮</button><button type="button" class="btn btn--sm btn--primary" id="lyTap">Tap sync</button><button type="button" class="btn btn--sm btn--ghost" id="lyClear">Clear timings</button><span class="side-note" id="lyTime">00:00.00</span></div>
+          <div class="grid2">
+            <label class="field"><span>Audio</span><input type="file" id="lyAudio" accept="audio/*,video/*"></label>
+            <label class="field"><span>Background image (optional)</span><input type="file" id="lyBg" accept="image/*"></label>
+            <label class="field"><span>Title</span><input id="lyTitle" placeholder="Song title"></label>
+            <label class="field"><span>Style</span><select id="lyStyle"><option value="luxe">Luxe</option><option value="ocean">Ocean</option><option value="ember">Ember</option><option value="forest">Forest</option><option value="mono">Mono</option></select></label>
+            <label class="field"><span>Shape</span><select id="lyAspect"><option>16:9</option><option>9:16</option><option>1:1</option></select></label>
+            <label class="field"><span>Text size</span><input type="range" id="lySize" min="30" max="96" value="56"></label>
+          </div>
+          <label class="field"><span>Lyrics: one line each; [mm:ss] times or Tap sync</span><textarea id="lyText" rows="8" placeholder="First line&#10;Second line"></textarea></label>
+          <div class="tool__actions"><button type="button" class="btn btn--sm btn--primary" id="lyExport">Export video</button><button type="button" class="btn btn--sm btn--ghost" id="lyStop">Cancel export</button></div>
+          <progress id="lyBar" max="1" value="0" hidden></progress><pre class="tool__out" id="lyStatus" role="status" hidden></pre><div class="media__result" id="lyResult"></div>
+        </div>
+      </div>
+      <div id="media-play" hidden>
+        <div class="tool media">
+          <h2 class="tool__title">Player</h2>
+          <label class="field"><span>Video or audio (from your device)</span><input type="file" id="plFile" accept="video/*,audio/*"></label>
+          <label class="field"><span>Subtitles (.srt / .vtt)</span><input type="file" id="plSub" accept=".srt,.vtt"></label>
+          <p class="side-note" id="plName"></p>
+          <video id="player" controls playsinline hidden></video>
+          <div class="tool__actions"><label class="sortbar">Speed <select id="plSpeed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label><button type="button" class="btn btn--sm btn--ghost" id="plLoop">Loop: off</button><button type="button" class="btn btn--sm btn--ghost" id="plPip">Mini player</button><button type="button" class="btn btn--sm btn--ghost" id="plShot">Frame save</button></div>
+          <p class="side-note">For YouTube videos open the <a class="term__link" href="#videos">Videos page</a>.</p>
+        </div>
+      </div>
+    </div></section></div>
+    <div data-page="videos" hidden><section class="section"><div class="container">
+      <div class="section__head has-photo"><span class="section__tag">Videos</span><h1 class="section__title">YouTube videos</h1><img class="side-photo" src="assets/photo/saghir.png" alt="Saghir Ahmad" width="340" height="346" /></div>
+      <div class="yt-frame" id="ytFrame"><p class="side-note">Paste a YouTube link</p></div>
+      <form class="tool media" id="ytForm"><label class="field"><span>Paste a YouTube link</span><input id="ytUrl" placeholder="https://youtu.be/..." autocomplete="off"></label><div class="tool__actions"><button class="btn btn--sm btn--primary" type="submit">Play</button></div></form>
+      <h2 class="tool__title">Saved videos</h2><p class="side-note" id="ytEmpty">No saved videos yet. Paste a link above to start.</p><div class="yt-grid" id="ytList"></div>
+      <form class="tool media" id="ytSearch"><h2 class="tool__title">Search YouTube</h2><label class="field"><span>Search</span><input id="ytQuery" type="search"></label><label class="field"><span>Your YouTube API key (optional)</span><input id="ytKey" type="password" autocomplete="off"></label><p class="side-note">Without a key, search opens on YouTube. With your key, results show here. The key stays only in this browser.</p><div class="tool__actions"><button class="btn btn--sm btn--primary" type="submit">Search</button></div></form>
+      <div class="yt-grid" id="ytResults"></div>
+    </div></section></div>
+    <div data-page="studio" hidden>
+    <section class="studio-wrap"><div class="container container--wide">
+      <h1 class="sr-only">Code Studio</h1>
+      <div class="studio" id="studio">
+        <div class="studio__title"><button type="button" class="st-search" data-act="palette" title="Command palette" aria-label="Command palette">⌘ S7R Code Studio — commands (F1)</button>
+          <div class="studio__tools"><button type="button" class="st-btn" data-act="ai" title="AI: explain / fix this file">✨ AI</button><button type="button" class="st-btn st-run" data-act="run" title="Run (F5)" aria-label="Run (F5)">▶ Run</button><button type="button" class="st-btn" data-act="stop" title="Stop" aria-label="Stop">■</button><button type="button" class="st-btn" data-act="save" title="Save (Ctrl+S)" aria-label="Save (Ctrl+S)">Save</button><button type="button" class="st-btn" data-act="format" title="Format" aria-label="Format">Format</button><button type="button" class="st-btn" data-act="find" title="Find / Replace" aria-label="Find / Replace">Find</button><button type="button" class="st-btn" data-act="full" title="Full screen" aria-label="Full screen">⛶</button></div></div>
+        <div class="studio__body">
+          <div class="activity">
+            <button type="button" class="is-active" data-view="explorer" title="Explorer" aria-label="Explorer">🗂</button>
+            <button type="button" data-view="search" title="Search" aria-label="Search in files">🔍</button>
+            <button type="button" data-view="ext" title="Extensions" aria-label="Extensions">🧩</button>
+            <button type="button" class="" data-act="terminal" title="Terminal" aria-label="Terminal">⌨</button><button type="button" class="" data-act="sidebar" title="Toggle sidebar" aria-label="Toggle sidebar">◧</button><button type="button" class="" data-act="palette" title="Settings and commands" aria-label="Settings and commands">⚙</button>
+          </div>
+          <aside class="side"><div class="side__head"><span id="sideTitle">Explorer</span><span id="sideActions"><button type="button" class="st-btn" data-act="newFile" title="New file" aria-label="New file">＋</button><button type="button" class="st-btn" data-act="newFolder" title="New folder" aria-label="New folder">📁</button><button type="button" class="st-btn" data-act="upload" title="Open from computer" aria-label="Open from computer">⤒</button><button type="button" class="st-btn" data-act="rename" title="Rename current file" aria-label="Rename current file">✎</button><button type="button" class="st-btn" data-act="remove" title="Delete current file" aria-label="Delete current file">🗑</button></span></div><div id="sideBody"></div></aside>
+          <div class="work">
+            <div class="ed-tabs" id="edTabs"></div>
+            <div class="ed-crumb" id="edCrumb"></div>
+            <div class="findbar" id="findBar" hidden><input id="findText" data-nohot placeholder="Find" aria-label="Find"><input id="replaceText" data-nohot placeholder="Replace" aria-label="Replace with"><button type="button" class="st-btn" data-act="findNext" title="Next" aria-label="Next">Next</button><button type="button" class="st-btn" data-act="replace" title="Replace" aria-label="Replace">Replace</button><button type="button" class="st-btn" data-act="replaceAll" title="Replace all" aria-label="Replace all">All</button><button type="button" class="st-btn" data-act="closeFind" title="Close find" aria-label="Close find">×</button></div>
+            <div class="ed-area">
+              <div class="ed-empty" id="edEmpty" hidden><p>No file is open.</p><button type="button" class="btn btn--sm btn--ghost" data-act="files" title="Open file (Ctrl+P)" aria-label="Open file (Ctrl+P)">Open file (Ctrl+P)</button> <button type="button" class="btn btn--sm btn--primary" data-act="newFile" title="New file" aria-label="New file">New file</button></div>
+              <div class="ed" id="edWrap"><pre class="ed__gutter" id="edGutter" aria-hidden="true"></pre><div class="ed__code"><pre class="ed__hl" id="edHl" aria-hidden="true"></pre><textarea id="edInput" data-nohot spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel__tabs"><button type="button" data-panel="output">Output</button><button type="button" data-panel="input">Input</button><button type="button" data-panel="preview">Preview</button><button type="button" data-panel="terminal">Terminal</button><button type="button" class="panel__x" data-act="panel" title="Close panel" aria-label="Close panel">×</button></div>
+              <div class="panel__body" id="panel-output"></div><div class="panel__body" id="panel-input" hidden><textarea id="stdin" class="stdin" data-nohot aria-label="Program input" placeholder="Values for input(), one per line"></textarea></div><div class="panel__body panel__body--preview" id="panel-preview" hidden></div><div class="panel__body term" id="panel-terminal" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div class="statusbar"><span>⚡ S7R</span><span id="sbState"></span><span class="statusbar__gap"></span><span id="sbPos"></span><span>Spaces: 2</span><button type="button" class="st-btn" data-act="wrap" title="Toggle word wrap" aria-label="Toggle word wrap">Wrap</button><button type="button" class="st-btn" data-act="smaller" title="Smaller font" aria-label="Smaller font">A−</button><button type="button" class="st-btn" data-act="bigger" title="Bigger font" aria-label="Bigger font">A+</button><span id="sbLang"></span><button type="button" class="st-btn" data-act="copy" title="Copy file" aria-label="Copy file">Copy</button><button type="button" class="st-btn" data-act="download" title="Download file" aria-label="Download file">⤓</button></div>
+        <div class="dlg" id="dlg" hidden><div class="dlg__box" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><p id="dlgTitle"></p><input id="dlgInput" data-nohot aria-labelledby="dlgTitle"><div id="dlgActions"></div></div></div>
+      </div>
+      <input type="file" id="fileOpen" data-nohot hidden>
+    </div></section>
+    </div>
+    <div data-page="terminal" hidden><section class="section"><div class="container">
+      <div class="section__head has-photo"><span class="section__tag">Terminal</span><h1 class="section__title">S7R Web Shell</h1><p class="section__sub">A simulated shell that works on your Code Studio files.</p><img class="side-photo" src="assets/photo/saghir.png" alt="Saghir Ahmad" width="340" height="346" /></div>
+      <div class="chips termchips" id="termChips"><button type="button" class="chip">help</button><button type="button" class="chip">neofetch</button><button type="button" class="chip">tree</button><button type="button" class="chip">projects</button><button type="button" class="chip">cat readme.md</button><button type="button" class="chip">node src/hello.js</button><button type="button" class="chip">clear</button></div>
+      <div class="term term--page" id="mainTerm"></div>
+    </div></section></div>
+    <div data-page="guides" hidden><section class="section"><div class="container">
+      <div class="section__head has-photo"><span class="section__tag">Guides</span><h1 class="section__title">Cheatsheets</h1><p class="section__sub">Copy a command and run it on your own system.</p><img class="side-photo" src="assets/photo/saghir.png" alt="Saghir Ahmad" width="340" height="346" /></div>
+      <div id="guideList"></div>
+    </div></section></div>
+    <div data-page="contact" hidden>
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section__head reveal" style="text-align:center;margin-inline:auto;">
+          <span class="section__tag">05 — Contact</span>
+          <h2 class="section__title">Let's build something</h2>
+          <p class="section__sub">
+            Open to collaboration on Android tooling, telecom analytics and Windows automation.
+          </p>
+        </div>
+        <div class="contacts" id="contacts"></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="brand brand--sm" href="index.html" aria-label="S7R-d home">
+        <svg class="brand__logo" viewBox="0 0 268 72" role="img" aria-label="S7R-d [Built Different]">
+          <defs>
+            <linearGradient id="bGrad2" x1="0" y1="0" x2="268" y2="72" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="var(--accent)"/>
+              <stop offset=".55" stop-color="var(--accent-2)"/>
+              <stop offset="1" stop-color="var(--purple)"/>
+            </linearGradient>
+          </defs>
+          <path d="M40 4 L16 40 H28 L24 68 L52 28 H38 L46 4 Z" fill="url(#bGrad2)"/>
+          <text x="74" y="46" font-family="'Space Grotesk','Segoe UI',sans-serif" font-size="42" font-weight="700" fill="url(#bGrad2)" letter-spacing="1">S7R-d</text>
+          <text x="76" y="66" font-family="'JetBrains Mono',monospace" font-size="12.5" letter-spacing="5" fill="var(--muted)">BUILT DIFFERENT</text>
+        </svg>
+      </a>
+      <p>© <span id="year">2026</span> Saghir Ahmad. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Quick navigation"><a href="index.html"><span>🏠</span>Home</a><a href="#tools"><span>🧰</span>Tools</a><a href="#studio"><span>🧑‍💻</span>Studio</a><a href="#videos"><span>▶️</span>Videos</a><button type="button" id="tabSearch"><span>🔍</span>Search</button></nav>
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" hidden>↑</button>
+
+  <!-- toast for copy actions -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <div class="overlay" id="palette" hidden><div class="pal" role="dialog" aria-modal="true" aria-label="Command palette"><input id="palInput" data-nohot autocomplete="off" aria-label="Search commands"><div id="palList"></div></div></div>
+  <div class="overlay" id="projModal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="pmTitle"><button type="button" class="modal__x" id="pmClose" aria-label="Close">×</button><h2 id="pmTitle"></h2><p id="pmDesc"></p><div class="chips" id="pmTags"></div><pre class="tool__out" id="pmCmd"></pre><div class="tool__actions"><button type="button" class="btn btn--sm btn--primary" id="pmCopy">Copy clone command</button><a class="btn btn--sm btn--ghost" id="pmRepo" target="_blank" rel="noopener">Open on GitHub</a></div></div></div>
+
+  <script src="js/fs.js" defer></script>
+  <script src="js/runtimes.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/terminal.js" defer></script>
+  <script src="js/studio.js" defer></script>
+  <script src="js/studio-tools.js" defer></script>
+  <script src="js/weather.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/media.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/videos.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+</body>
+</html>

@@ -52,3 +52,10 @@ The site then goes live at **https://sah7r-khan.github.io/S7R-d/**.
 <div align="center">
 <sub>S7R-d [Built Different]</sub>
 </div>
+
+## Extra pages (`app.html`)
+
+Services, Tools, Code Studio, Terminal, YouTube Videos, Media and Guides. English by default, with a Roman Urdu switch.
+
+- YouTube: set your channel ID in `js/config.js`. An API key for search is entered in the page and stays in that browser. Never commit a key.
+- C, C++, Java, Go, Rust and other compiled languages are sent to wandbox.org (the visitor is asked first).
