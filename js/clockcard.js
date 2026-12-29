@@ -65,13 +65,3 @@
   window.addEventListener("hashchange", tick);
   tick(); setInterval(tick, 1000);
 })();
-
-/* Pakistan, UK and US time in the top strip */
-(function () {
-  "use strict";
-  var list = [].slice.call(document.querySelectorAll("[data-zone]")).map(function (node) {
-    return { node: node, format: new Intl.DateTimeFormat("en-US", { timeZone: node.getAttribute("data-zone"), hour: "numeric", minute: "2-digit" }) };
-  });
-  function tick() { var now = new Date(); list.forEach(function (z) { var t = z.format.format(now); if (z.node.textContent !== t) z.node.textContent = t; }); }
-  tick(); setInterval(tick, 1000);
-})();
