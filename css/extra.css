@@ -59,3 +59,59 @@
 @media (max-width: 620px) { .s7p__ctl .s7b span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .s7p__ctl .s7b { padding: .7rem; } .s7p__bar span#s7pTitle { order: 3; flex-basis: 100%; } .s7p__bar .s7b { margin-left: auto; } }
 .s7p:not(.is-wide) { max-width: clamp(320px, calc((100vh - 250px) * 16 / 9), 900px); }
 .s7p-title { display: block; width: min(330px, 100%); height: auto; margin: .4rem 0 .6rem; }
+/* equalizer and glow while a video plays (decorative) */
+.s7eq { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 34px; padding: 6px 1rem 0; }
+.s7eq i { flex: 1; max-width: 9px; height: 100%; border-radius: 4px 4px 0 0; background: var(--grad); transform-origin: bottom; transform: scaleY(.12); transition: transform .3s; }
+.s7p.is-playing .s7eq i { animation: s7eq .9s ease-in-out infinite alternate; }
+.s7p.is-playing .s7eq i:nth-child(1) { animation-duration: 0.66s; animation-delay: -0.15s; }
+.s7p.is-playing .s7eq i:nth-child(2) { animation-duration: 0.87s; animation-delay: -0.07s; }
+.s7p.is-playing .s7eq i:nth-child(3) { animation-duration: 0.80s; animation-delay: -0.37s; }
+.s7p.is-playing .s7eq i:nth-child(4) { animation-duration: 0.49s; animation-delay: -0.51s; }
+.s7p.is-playing .s7eq i:nth-child(5) { animation-duration: 0.47s; animation-delay: -0.43s; }
+.s7p.is-playing .s7eq i:nth-child(6) { animation-duration: 0.50s; animation-delay: -0.09s; }
+.s7p.is-playing .s7eq i:nth-child(7) { animation-duration: 0.73s; animation-delay: -0.83s; }
+.s7p.is-playing .s7eq i:nth-child(8) { animation-duration: 0.53s; animation-delay: -0.22s; }
+.s7p.is-playing .s7eq i:nth-child(9) { animation-duration: 0.86s; animation-delay: -0.95s; }
+.s7p.is-playing .s7eq i:nth-child(10) { animation-duration: 0.83s; animation-delay: -0.40s; }
+.s7p.is-playing .s7eq i:nth-child(11) { animation-duration: 1.08s; animation-delay: -0.05s; }
+.s7p.is-playing .s7eq i:nth-child(12) { animation-duration: 1.01s; animation-delay: -0.29s; }
+.s7p.is-playing .s7eq i:nth-child(13) { animation-duration: 0.54s; animation-delay: -0.12s; }
+.s7p.is-playing .s7eq i:nth-child(14) { animation-duration: 0.65s; animation-delay: -0.82s; }
+.s7p.is-playing .s7eq i:nth-child(15) { animation-duration: 0.57s; animation-delay: -0.58s; }
+.s7p.is-playing .s7eq i:nth-child(16) { animation-duration: 0.87s; animation-delay: -0.37s; }
+.s7p.is-playing .s7eq i:nth-child(17) { animation-duration: 0.81s; animation-delay: -0.06s; }
+.s7p.is-playing .s7eq i:nth-child(18) { animation-duration: 0.49s; animation-delay: -0.21s; }
+.s7p.is-playing .s7eq i:nth-child(19) { animation-duration: 0.89s; animation-delay: -0.43s; }
+.s7p.is-playing .s7eq i:nth-child(20) { animation-duration: 0.65s; animation-delay: -0.59s; }
+.s7p.is-playing .s7eq i:nth-child(21) { animation-duration: 0.74s; animation-delay: -0.30s; }
+.s7p.is-playing .s7eq i:nth-child(22) { animation-duration: 0.97s; animation-delay: -0.70s; }
+.s7p.is-playing .s7eq i:nth-child(23) { animation-duration: 0.61s; animation-delay: -0.57s; }
+.s7p.is-playing .s7eq i:nth-child(24) { animation-duration: 0.79s; animation-delay: -0.88s; }
+.s7p.is-playing .s7eq i:nth-child(25) { animation-duration: 0.92s; animation-delay: -0.29s; }
+.s7p.is-playing .s7eq i:nth-child(26) { animation-duration: 1.09s; animation-delay: -0.12s; }
+.s7p.is-playing .s7eq i:nth-child(27) { animation-duration: 0.72s; animation-delay: -0.76s; }
+.s7p.is-playing .s7eq i:nth-child(28) { animation-duration: 0.55s; animation-delay: -0.49s; }
+.s7p.is-playing .s7eq i:nth-child(29) { animation-duration: 0.48s; animation-delay: -0.67s; }
+.s7p.is-playing .s7eq i:nth-child(30) { animation-duration: 0.95s; animation-delay: -0.57s; }
+.s7p.is-playing .s7eq i:nth-child(31) { animation-duration: 1.02s; animation-delay: -0.31s; }
+.s7p.is-playing .s7eq i:nth-child(32) { animation-duration: 0.90s; animation-delay: -0.59s; }
+@keyframes s7eq { from { transform: scaleY(.15); } to { transform: scaleY(1); } }
+.s7p.is-playing { animation: s7glow 2.4s ease-in-out infinite; }
+.s7p.is-playing .s7p__logo rect { animation: s7beat 1.2s ease-in-out infinite; }
+@keyframes s7glow { 0%, 100% { box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 35%, transparent); } 50% { box-shadow: 0 0 38px color-mix(in srgb, var(--purple) 75%, transparent); } }
+@keyframes s7beat { 50% { opacity: .65; } }
+.s7p:not(.is-wide) { max-width: clamp(320px, calc((100vh - 290px) * 16 / 9), 900px); }
+@media (prefers-reduced-motion: reduce) { .s7p.is-playing, .s7p.is-playing .s7eq i, .s7p.is-playing .s7p__logo rect { animation: none; } }
+/* moving contact strip on the player page */
+.tk { position: relative; overflow: hidden; margin: 0 auto 1.2rem; max-width: 900px; border-radius: 14px; padding: 10px 0; background: var(--surface); border: 1px solid var(--border); }
+.tk::before, .tk::after { content: ""; position: absolute; left: 0; width: 200%; height: 2px; background: repeating-linear-gradient(90deg, transparent 0 40px, var(--accent) 40px 90px, var(--purple) 90px 120px, transparent 120px 160px); animation: tkline 3s linear infinite; }
+.tk::before { top: 0; } .tk::after { bottom: 0; animation-direction: reverse; }
+.tk__track { display: flex; width: max-content; animation: tkmove 26s linear infinite; }
+.tk__set { display: flex; gap: .8rem; padding-right: .8rem; }
+.tk__item { white-space: nowrap; padding: .45rem .9rem; border-radius: 10px; border: 1px solid var(--accent); color: var(--text); font-size: .9rem; animation: tkblink 2s ease-in-out infinite; }
+.tk__item:nth-child(even) { animation-delay: -1s; }
+.tk:hover .tk__track, .tk:focus-within .tk__track { animation-play-state: paused; }
+@keyframes tkmove { to { transform: translateX(-50%); } }
+@keyframes tkline { to { transform: translateX(-160px); } }
+@keyframes tkblink { 50% { border-color: var(--purple); box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .tk::before, .tk::after, .tk__track, .tk__item { animation: none; } .tk { overflow-x: auto; } }

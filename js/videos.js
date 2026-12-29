@@ -22,8 +22,10 @@
   }
   function play(item) {
     now = item;
-    var src = "https://www.youtube-nocookie.com/embed/" + (item.v ? item.v + "?autoplay=1&rel=0&playsinline=1" : "videoseries?list=" + item.list);
+    var src = "https://www.youtube-nocookie.com/embed/" + (item.v ? item.v + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1" : "videoseries?list=" + item.list);
     var f = el("iframe"); f.src = src; f.title = item.title || "YouTube video"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.addEventListener("load", function () { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1 }), "*"); });
+    animate(true);
     frame.textContent = ""; frame.appendChild(f); $("s7p").hidden = false; $("s7pTitle").textContent = item.title || "";
   }
   function watch(item) {
@@ -34,13 +36,22 @@
   }
   var found = [], queue = [], at = -1;
   function step(n) { if (!queue.length) return; at = (at + n + queue.length) % queue.length; watch(queue[at]); }
-  function stop() { frame.textContent = ""; $("s7p").hidden = true; }
+  function stop() { frame.textContent = ""; $("s7p").hidden = true; $("s7p").classList.remove("is-playing"); }
   $("s7pPrev").onclick = function () { step(-1); };
   $("s7pNext").onclick = function () { step(1); };
   $("s7pWide").onclick = function () { $("s7p").classList.toggle("is-wide"); };
   $("s7pFull").onclick = function () { var x = frame.requestFullscreen || frame.webkitRequestFullscreen; if (x) x.call(frame); else S.toast("Use the full screen button inside the video"); };
   $("s7pClose").onclick = stop;
   var now = null, box = $("s7p");
+  function animate(on) { box.classList.toggle("is-playing", on); }
+  /* the embedded player reports play / pause / end, so the animation follows it */
+  window.addEventListener("message", function (e) {
+    var f = frame.querySelector("iframe");
+    if (!f || e.source !== f.contentWindow) return;
+    var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+    var state = d.event === "onStateChange" ? d.info : d.info && d.info.playerState;
+    if (typeof state === "number") animate(state === 1);
+  });
   function link() { return now.v ? "https://www.youtube.com/watch?v=" + now.v : "https://www.youtube.com/playlist?list=" + now.list; }
   $("s7pCopy").onclick = function () { if (now) S.copyText(link(), "Link copied"); };
   $("s7pOff").onclick = function () { if (now) window.open(link(), "_blank", "noopener"); };
