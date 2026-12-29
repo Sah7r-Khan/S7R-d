@@ -12,7 +12,7 @@
     var d = new Date(), h = d.getHours();
     $("ckH").textContent = pad(h % 12 || 12); $("ckM").textContent = pad(d.getMinutes()); $("ckS").textContent = pad(d.getSeconds());
     $("ckAp").textContent = h < 12 ? "AM" : "PM";
-    $("ckDate").textContent = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    $("ckDate").textContent = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
     if (visible() && Date.now() - at > 15 * 60000) weather();
   }
   function json(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }); }
@@ -34,8 +34,8 @@
       return json("https://api.open-meteo.com/v1/forecast?latitude=" + p.lat + "&longitude=" + p.lon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code").then(function (d) {
         if (mine !== ticket) return;
         var c = d.current;
-        var sky = (S.sky[c.weather_code] || "").split(" "), more = S.el("span", "clk__extra", " · 💧" + c.relative_humidity_2m + "% · 💨 " + Math.round(c.wind_speed_10m) + " km/h");
-        var word = S.el("span", "clk__extra", " " + sky.slice(1).join(" "));
+        var sky = (S.sky[c.weather_code] || "").split(" "), more = S.el("span", "clk__extra", "💨 " + Math.round(c.wind_speed_10m) + " km/h · 💧 " + c.relative_humidity_2m + "%");
+        var word = S.el("span", "", " " + sky.slice(1).join(" "));
         $("ckWx").textContent = sky[0] + " "; $("ckWx").appendChild(document.createTextNode(Math.round(c.temperature_2m) + "°C")); $("ckWx").appendChild(word); $("ckWx").appendChild(more);
       });
     }).catch(function () { if (mine !== ticket) return; at = 0; $("ckWx").textContent = "Weather not available"; at = Date.now(); });
