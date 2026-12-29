@@ -111,5 +111,10 @@
   var started = false;
   function open() { if (!started && location.hash === "#videos") { started = true; load(false); } }
   window.addEventListener("hashchange", function () { open(); if (location.hash !== "#videos") stop(); });
+  /* animations are on unless the visitor switches them off */
+  var page = document.querySelector('[data-page="videos"]');
+  function motion(on) { page.classList.toggle("no-anim", !on); $("animBtn").textContent = on ? "Animation: on" : "Animation: off"; S.store("s7r-anim", on); }
+  $("animBtn").onclick = function () { motion(page.classList.contains("no-anim")); };
+  motion(S.load("s7r-anim", true) !== false);
   render(); open();
 })();

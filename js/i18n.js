@@ -2,6 +2,9 @@
 (function () {
   "use strict";
   var UR = {
+ "Animation: on": "Animation: on",
+ "Animation: off": "Animation: band",
+
  "Previous": "Pichli",
  "Next": "Agli",
  "Theatre mode": "Bari screen",

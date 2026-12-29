@@ -101,7 +101,6 @@
 @keyframes s7glow { 0%, 100% { box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 35%, transparent); } 50% { box-shadow: 0 0 38px color-mix(in srgb, var(--purple) 75%, transparent); } }
 @keyframes s7beat { 50% { opacity: .65; } }
 .s7p:not(.is-wide) { max-width: clamp(320px, calc((100vh - 290px) * 16 / 9), 900px); }
-@media (prefers-reduced-motion: reduce) { .s7p.is-playing, .s7p.is-playing .s7eq i, .s7p.is-playing .s7p__logo rect { animation: none; } }
 /* moving contact strip on the player page */
 .tk { position: relative; overflow: hidden; margin: 0 auto 1.2rem; max-width: 900px; border-radius: 14px; padding: 10px 0; background: var(--surface); border: 1px solid var(--border); }
 .tk::before, .tk::after { content: ""; position: absolute; left: 0; width: 200%; height: 2px; background: repeating-linear-gradient(90deg, transparent 0 40px, var(--accent) 40px 90px, var(--purple) 90px 120px, transparent 120px 160px); animation: tkline 3s linear infinite; }
@@ -114,4 +113,17 @@
 @keyframes tkmove { to { transform: translateX(-50%); } }
 @keyframes tkline { to { transform: translateX(-160px); } }
 @keyframes tkblink { 50% { border-color: var(--purple); box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent); } }
-@media (prefers-reduced-motion: reduce) { .tk::before, .tk::after, .tk__track, .tk__item { animation: none; } .tk { overflow-x: auto; } }
+/* player page heading */
+.phead { display: flex; align-items: center; gap: .8rem; margin: .4rem 0 .6rem; }
+.phead__logo { width: clamp(54px, 9vw, 78px); height: auto; flex: none; border-radius: 20px; animation: phpulse 1.8s ease-out infinite; }
+.phead__txt { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.phead__name { font-family: "Space Grotesk", "Segoe UI", sans-serif; font-size: clamp(1.55rem, 5.5vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: .01em; background: linear-gradient(90deg, var(--accent), var(--purple), var(--accent-2), var(--accent)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: phshine 4s linear infinite; }
+.phead__sub { font-family: "JetBrains Mono", monospace; font-size: clamp(.6rem, 1.6vw, .8rem); font-weight: 500; letter-spacing: .42em; color: var(--muted); }
+.phead__eq { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
+.phead__eq i { width: 4px; height: 100%; border-radius: 2px; background: var(--grad); transform-origin: bottom; animation: s7eq .7s ease-in-out infinite alternate; }
+.phead__eq i:nth-child(3n) { animation-duration: .45s; } .phead__eq i:nth-child(3n+1) { animation-duration: .95s; animation-delay: -.3s; } .phead__eq i:nth-child(4n) { animation-delay: -.55s; }
+@keyframes phshine { to { background-position: -300% 0; } }
+@keyframes phpulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
+.anim-row { display: flex; justify-content: flex-end; max-width: 900px; margin: 0 auto .6rem; }
+.no-anim .phead *, .no-anim .tk *, .no-anim .tk::before, .no-anim .tk::after, .no-anim .s7p, .no-anim .s7p * { animation: none !important; }
+.no-anim .tk { overflow-x: auto; }
