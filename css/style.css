@@ -200,7 +200,12 @@ main, .nav { position: relative; z-index: 1; }
 .section__sub { color: var(--muted); margin-top: .8rem; }
 
 /* About */
-.about { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.about { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+.about__portrait { position: relative; display: flex; justify-content: center; align-items: center; }
+.about__portrait img { position: relative; z-index: 1; width: 100%; max-width: 340px; height: auto; filter: drop-shadow(0 24px 48px rgba(0,0,0,.55)); }
+.about__portrait::before { content: ""; position: absolute; left: 50%; top: 52%; width: 86%; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius: 50%; background: var(--grad); filter: blur(60px); opacity: .40; z-index: 0; }
+.about__portrait::after { content: ""; position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); width: 72%; height: 18px; background: rgba(0,0,0,.5); filter: blur(16px); border-radius: 50%; z-index: 0; }
+.about__content { display: grid; gap: 1.5rem; }
 .about__lead p { color: var(--text-2); font-size: 1.08rem; }
 .about__cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
 .about__cards li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.3rem; transition: border-color .3s var(--ease), transform .3s var(--ease); }
@@ -223,7 +228,8 @@ main, .nav { position: relative; z-index: 1; }
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
 .projects__empty { text-align: center; color: var(--muted); padding: 2rem 0; }
 .card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; overflow: hidden; transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
-.card::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .35s var(--ease); }
+.card::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .35s var(--ease); pointer-events: none; }
+.card > * { position: relative; z-index: 1; }
 .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: transparent; }
 .card:hover::before { opacity: 1; }
 .card__top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .9rem; }
