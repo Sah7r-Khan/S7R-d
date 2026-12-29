@@ -45,3 +45,16 @@
 .s7p__bar span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; }
 .s7p .yt-frame { max-width: none; margin: 0; border: 0; border-radius: 0; }
 .s7p__ctl { display: flex; flex-wrap: wrap; gap: .5rem; padding: .7rem 1rem; justify-content: center; }
+/* S7R-d Player skin */
+.s7p { --p-bg: #140a1c; --p-text: #f6eefb; --p-btn: rgba(255,255,255,.07); --p-line: rgba(255,255,255,.14); background: var(--p-bg); color: var(--p-text); border: 2px solid transparent; background: linear-gradient(var(--p-bg), var(--p-bg)) padding-box, var(--grad) border-box; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+.s7p.is-light { --p-bg: #ffffff; --p-text: #1d1027; --p-btn: #f3edf8; --p-line: #ded3e8; }
+.s7p__logo { height: 40px; width: auto; flex: none; }
+.s7p__bar { flex-wrap: wrap; }
+.s7p__bar span#s7pTitle { flex: 1; min-width: 0; color: inherit; opacity: .75; }
+.s7p .yt-frame { background: #000; }
+.s7b { cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; padding: .55rem .85rem; border-radius: 999px; border: 1px solid var(--p-line); background: var(--p-btn); color: var(--p-text); font: 600 .82rem/1 "Inter", sans-serif; transition: transform .2s, border-color .2s; }
+.s7b:hover { transform: translateY(-2px); border-color: var(--accent); }
+.s7b svg { width: 18px; height: 18px; }
+.s7b--main { background: var(--grad); border-color: transparent; color: #fff; }
+@media (max-width: 620px) { .s7p__ctl .s7b span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .s7p__ctl .s7b { padding: .7rem; } .s7p__bar span#s7pTitle { order: 3; flex-basis: 100%; } .s7p__bar .s7b { margin-left: auto; } }
+.s7p:not(.is-wide) { max-width: clamp(320px, calc((100vh - 250px) * 16 / 9), 900px); }

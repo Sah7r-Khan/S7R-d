@@ -2,6 +2,17 @@
 (function () {
   "use strict";
   var UR = {
+ "Previous": "Pichli",
+ "Next": "Agli",
+ "Theatre mode": "Bari screen",
+ "Full screen": "Poori screen",
+ "Close": "Band karein",
+ "Copy link": "Link copy karein",
+ "Offline on YouTube": "YouTube par offline",
+ "Light": "Roshan",
+ "Dark": "Andhera",
+ "Link copied": "Link copy ho gaya",
+
  "Search and watch here. Videos come from YouTube.": "Yahin talash karein aur dekhein. Videos YouTube se aati hain.",
  "Search videos": "Videos talash karein",
  "⏮ Previous": "⏮ Pichli",

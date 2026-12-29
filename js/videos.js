@@ -21,6 +21,7 @@
     return m && /^[\w-]{11}$/.test(m) ? { v: m } : null;
   }
   function play(item) {
+    now = item;
     var src = "https://www.youtube-nocookie.com/embed/" + (item.v ? item.v + "?autoplay=1&rel=0&playsinline=1" : "videoseries?list=" + item.list);
     var f = el("iframe"); f.src = src; f.title = item.title || "YouTube video"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
     frame.textContent = ""; frame.appendChild(f); $("s7p").hidden = false; $("s7pTitle").textContent = item.title || "";
@@ -39,6 +40,13 @@
   $("s7pWide").onclick = function () { $("s7p").classList.toggle("is-wide"); };
   $("s7pFull").onclick = function () { var x = frame.requestFullscreen || frame.webkitRequestFullscreen; if (x) x.call(frame); else S.toast("Use the full screen button inside the video"); };
   $("s7pClose").onclick = stop;
+  var now = null, box = $("s7p");
+  function link() { return now.v ? "https://www.youtube.com/watch?v=" + now.v : "https://www.youtube.com/playlist?list=" + now.list; }
+  $("s7pCopy").onclick = function () { if (now) S.copyText(link(), "Link copied"); };
+  $("s7pOff").onclick = function () { if (now) window.open(link(), "_blank", "noopener"); };
+  function skin(light) { box.classList.toggle("is-light", light); $("s7pTheme").querySelector("span").textContent = light ? "Dark" : "Light"; S.store("s7r-player-light", light); }
+  $("s7pTheme").onclick = function () { skin(!box.classList.contains("is-light")); };
+  skin(S.load("s7r-player-light", false) === true);
   function card(item, parent) {
     var b = el("button", "ytcard ytcard__play"); b.type = "button";
     if (item.v) { var img = el("img"); img.src = "https://i.ytimg.com/vi/" + item.v + "/mqdefault.jpg"; img.alt = ""; img.loading = "lazy"; b.appendChild(img); }
