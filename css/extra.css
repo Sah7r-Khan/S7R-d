@@ -377,3 +377,21 @@ body[data-view-page="videos"] .nav__links { top: 96px; }
 @keyframes tkdot { 50% { opacity: .35; } }
 /* player as wide as the header bar */
 .s7p, .s7p:not(.is-wide) { max-width: none; width: 100%; margin-inline: 0; }
+/* full-width menu with icons (added pages only) */
+.wide-nav .ni { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wide-nav .nav__inner { max-width: none; width: 100%; margin: 0; padding-inline: clamp(.7rem, 1.6vw, 1.6rem); }
+.wide-nav .nav__gh { display: inline-flex; align-items: center; gap: .35rem; }
+@media (min-width: 1101px) {
+  .wide-nav .nav__inner { gap: .6rem; }
+  .wide-nav .nav__links { flex: 1; justify-content: center; gap: clamp(.1rem, .5vw, .6rem); margin: 0; }
+  .wide-nav .nav__links a { display: flex; flex-direction: column; align-items: center; gap: .2rem; min-width: 52px; padding: .35rem .4rem; border-radius: 12px; border: 1px solid transparent; font-size: .68rem; line-height: 1; transition: transform .2s, background .2s; }
+  .wide-nav .nav__links a::after { display: none; }
+  .wide-nav .nav__links a:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--purple) 18%, transparent); }
+  .wide-nav .nav__links a.is-active { border-color: color-mix(in srgb, var(--accent) 60%, transparent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .wide-nav .nav__links a.is-active .ni { color: var(--accent); }
+  .wide-nav .nav__actions { gap: .4rem; flex: none; }
+  .wide-nav .nav__gh { display: inline-flex; }
+}
+@media (min-width: 1101px) and (max-width: 1250px) { .wide-nav .brand__logo { width: 104px; height: auto; } .wide-nav .nav__links a { min-width: 0; padding-inline: .2rem; font-size: .62rem; } .wide-nav .nav__gh { font-size: 0; gap: 0; } }
+@media (max-width: 1100px) { .wide-nav .nav__links a { display: flex; align-items: center; gap: .7rem; } .wide-nav .nav__gh .ni { width: 16px; height: 16px; } }
+@media (max-width: 640px) { .wide-nav .nav__gh { display: none; } }
