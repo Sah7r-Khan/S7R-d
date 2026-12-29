@@ -494,3 +494,5 @@ body.s7-theatre .nav, body.s7-theatre .tabbar { display: none; }
 /* keep the video box as wide as the player even when its height is capped */
 .s7p:not(.is-wide) .yt-frame { width: calc(100% - 1rem); }
 @media (max-width: 640px) { .s7p:not(.is-wide) .yt-frame { width: 100%; } }
+/* the whole player, title included, fits below the strip and menu */
+@media (min-width: 641px) { .s7p { scroll-margin-top: 104px; } .s7p:not(.is-wide) .yt-frame { max-height: max(200px, calc(100vh - 275px)); max-height: max(200px, calc(100dvh - 275px)); } }
