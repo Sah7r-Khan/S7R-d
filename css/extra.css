@@ -434,3 +434,22 @@ body > .tk { position: fixed; top: 0; left: 0; right: 0; z-index: 120; height: 2
 .wide-nav .nav__gh .ni { color: currentColor; }
 .wide-nav .nav { border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 body.wide-nav .nav { border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+/* big, clear logos with room around them */
+.vhead { padding: .6rem .9rem; margin: .5rem 0 1rem; }
+.vhead__id { gap: .7rem; margin-right: .4rem; }
+.vhead .phead { gap: .65rem; }
+.vhead .phead__logo { width: 54px; height: 54px; border-radius: 14px; }
+.vhead .phead__name { font-size: 1.45rem; }
+.vhead .phead__sub { font-size: .68rem; }
+.vhead .phead__eq, .vhead .phead__eq svg { height: 10px; }
+.vhead .vphoto { width: 56px; height: 56px; }
+.pbrand { gap: .8rem; margin: .4rem 0 1.1rem; }
+.pbrand svg { width: 60px; height: 60px; }
+.pbrand b { font-size: 1.75rem; }
+.studio__title .pbrand { margin: 0 .7rem 0 0; gap: .5rem; } .studio__title .pbrand svg { width: 30px; height: 30px; } .studio__title .pbrand b { font-size: 1rem; }
+@media (min-width: 1101px) { .clk__chip, .clk__wx > span { padding: 0 .25rem; } }
+@media (max-width: 640px) {
+  .vhead .phead__logo { width: 46px; height: 46px; } .vhead .phead__name { font-size: 1.25rem; } .vhead .phead__sub { font-size: .58rem; } .vhead .vphoto { width: 48px; height: 48px; }
+  .pbrand svg { width: 48px; height: 48px; } .pbrand b { font-size: 1.35rem; }
+  .studio__title .pbrand svg { width: 28px; height: 28px; }
+}
