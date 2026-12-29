@@ -236,7 +236,7 @@
  "No saved videos yet. Paste a link above to start.": "Abhi koi video mehfooz nahi. Upar link paste karein.",
  "Remove": "Hatayein",
  "Your YouTube API key (optional)": "Aap ki YouTube API key (ikhtiyari)",
- "Without a key, search opens on YouTube. With your key, results show here. The key stays only in this browser.": "Key ke baghair search YouTube par khulti hai. Key ke sath results yahin aate hain. Key sirf is browser me rehti hai.",
+ "Search results show here. You can leave the API key box empty. If you enter your own key, it stays only in this browser.": "Results yahin nazar aate hain. API key wala khana khali chhor sakte hain. Apni key likhein to woh sirf is browser me rehti hai.",
  "Weather": "Mausam",
  "Show weather": "Mausam dikhayein"
 };

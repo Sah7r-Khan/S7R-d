@@ -3,6 +3,7 @@
   "use strict";
   var S = window.S7R, el = S.el, $ = S.$;
   var frame = $("ytFrame"), list = $("ytList"), results = $("ytResults"), saved = S.load("s7r-yt", []);
+  var siteKey = ((window.S7R_CONFIG || {}).youtubeApiKey || "").trim();
   var channel = ((window.S7R_CONFIG || {}).youtubeChannelId || "").trim();
 
   function parse(text) {
@@ -47,10 +48,10 @@
   $("ytKey").value = S.load("s7r-yt-key", "");
   $("ytSearch").addEventListener("submit", function (e) {
     e.preventDefault();
-    var q = $("ytQuery").value.trim(), key = $("ytKey").value.trim();
+    var q = $("ytQuery").value.trim(), own = $("ytKey").value.trim(), key = own || siteKey;
     if (!q) return;
     if (!key) { window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(q), "_blank", "noopener"); return; }
-    S.store("s7r-yt-key", key);
+    S.store("s7r-yt-key", own);
     results.textContent = "Searching…";
     fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&q=" + encodeURIComponent(q) + "&key=" + encodeURIComponent(key))
       .then(function (r) { return r.json(); })

@@ -57,5 +57,5 @@ The site then goes live at **https://sah7r-khan.github.io/S7R-d/**.
 
 Services, Tools, Code Studio, Terminal, YouTube Videos, Media and Guides. English by default, with a Roman Urdu switch.
 
-- YouTube: set your channel ID in `js/config.js`. An API key for search is entered in the page and stays in that browser. Never commit a key.
+- YouTube: set your channel ID in `js/config.js`. Search uses the browser key in `js/config.js`; keep it restricted to this website and to YouTube Data API v3. Visitors may enter their own key instead.
 - C, C++, Java, Go, Rust and other compiled languages are sent to wandbox.org (the visitor is asked first).
