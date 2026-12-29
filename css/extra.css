@@ -453,3 +453,6 @@ body.wide-nav .nav { border-bottom: 1px solid color-mix(in srgb, var(--accent) 3
   .pbrand svg { width: 48px; height: 48px; } .pbrand b { font-size: 1.35rem; }
   .studio__title .pbrand svg { width: 28px; height: 28px; }
 }
+/* phones and tablets: the project search is a normal one-line box */
+@media (max-width: 900px) { .projects__controls .search { flex: 0 0 auto; width: 100%; min-width: 0; max-width: none; padding: .45rem .9rem; } }
+.hero__name .hero__brand { display: block; margin-top: .25rem; font: inherit; white-space: nowrap; }
