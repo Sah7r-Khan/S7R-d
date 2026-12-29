@@ -46,7 +46,7 @@
         chip("i-wind", "M3 8h11a3 3 0 10-3-3M3 12h16a3 3 0 11-3 3M3 16h7", Math.round(c.wind_speed_10m) + " km/h");
         chip("i-hum", "M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z", c.relative_humidity_2m + "%");
       });
-    }).catch(function () { if (mine !== ticket) return; at = 0; note("Weather not available"); at = Date.now(); });
+    }).catch(function () { if (mine !== ticket) return; at = 0; if (!$("ckPlace").textContent) $("ckPlace").textContent = zoneCity; note("Weather not available"); at = Date.now(); });
   }
   /* precise location if allowed; otherwise an approximate one from the network address */
   function save(lat, lon) { coords = { lat: +Number(lat).toFixed(2), lon: +Number(lon).toFixed(2) }; S.store("s7r-coords", coords); weather(); }
